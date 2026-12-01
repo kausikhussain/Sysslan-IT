@@ -9,3 +9,12 @@ This document explains the architectural, design, and engineering choices made a
 - **Why semantic landmarks first:** Rather than wrapping sections in generic `<div>` tags, Level 1 establishes a clean document outline using `<header>`, `<nav>`, `<main>`, `<section>` with `aria-labelledby`, `<article>`, and `<footer>`, plus a `<a href="#main-content">` skip link.
 - **Explicit image geometry:** The Level 1 sample product (`Monolith Desk Speaker 01`) specifies `width="480"` and `height="600"` plus `srcset`/`sizes` from day one so the browser reserves exact 4:5 image space before CSS or JavaScript is introduced, eliminating Cumulative Layout Shift (CLS).
 - **Minimal baseline:** Only a compact readable baseline `<style>` block sits in `<head>` at Level 1 so the document demonstrates pure HTML structure and anchor navigation (`#home`, `#products`, `#contact`) without visual frameworks.
+
+---
+
+## Level 2 — Editorial Design System & Styling
+
+- **Design Tokens (`css/tokens.css`):** Centralizes the warm ivory (`#f4f0e8`), elevated cream (`#faf8f3`), honed limestone (`#eae3d5`), ink charcoal (`#181715`), and burnt sienna bronze (`#8c4b27`) palette along with fluid `clamp()` typography and 4/8px spacing values.
+- **Typography Pairing:** Uses `Cormorant Garamond` (with italic accent spans) for editorial display headlines and `Plus Jakarta Sans` for UI copy and tabular-figure pricing (`.tnum`), loaded in a single Google Fonts request with `display=swap` and native fallbacks.
+- **Product Card Discipline (`css/components.css`):** Cards use a `1px solid var(--color-border)` hairline border, `24px` (`--space-4` / `1rem`) inner padding, and an `aspect-ratio: 4 / 5` media box with `object-fit: cover` so every card aligns symmetrically regardless of viewport width.
+- **Section Cadence:** Alternates light ivory, recessed limestone, editorial mosaic collections, dark inverse architectural storytelling, and a dark architectural footer so no two consecutive bands feel identical.
