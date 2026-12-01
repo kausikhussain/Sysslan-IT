@@ -3,6 +3,18 @@ import { formatMoney } from "./config.js";
 const addedResetTimers = new WeakMap();
 
 /**
+ * Helper to toggle native [hidden] attribute safely on both HTML and SVG elements.
+ */
+function setHidden(el, isHidden) {
+  if (!el) return;
+  if (isHidden) {
+    el.setAttribute("hidden", "");
+  } else {
+    el.removeAttribute("hidden");
+  }
+}
+
+/**
  * Builds an inline SVG icon cleanly without relying on raw HTML strings.
  */
 function createActionIcon(kind) {
@@ -39,17 +51,17 @@ export function triggerAddButtonFeedback(button) {
   }
 
   button.classList.add("is-added");
+  const checkIcon = button.querySelector("svg[data-icon='check']");
+  const plusIcon = button.querySelector("svg[data-icon='plus']");
   const labelSpan = button.querySelector(".product-card__add-label");
   if (labelSpan) {
-    labelSpan.textContent = "Added";
+    labelSpan.textContent = checkIcon ? "Added" : "Added \u2713";
   } else {
-    button.textContent = "Added";
+    button.textContent = "Added \u2713";
   }
 
-  const plusIcon = button.querySelector("svg[data-icon='plus']");
-  const checkIcon = button.querySelector("svg[data-icon='check']");
-  if (plusIcon) plusIcon.hidden = true;
-  if (checkIcon) checkIcon.hidden = false;
+  setHidden(plusIcon, true);
+  setHidden(checkIcon, false);
 
   const timer = window.setTimeout(() => {
     button.classList.remove("is-added");
@@ -58,8 +70,8 @@ export function triggerAddButtonFeedback(button) {
     } else {
       button.textContent = "Add to cart";
     }
-    if (plusIcon) plusIcon.hidden = false;
-    if (checkIcon) checkIcon.hidden = true;
+    setHidden(button.querySelector("svg[data-icon='plus']"), false);
+    setHidden(button.querySelector("svg[data-icon='check']"), true);
     addedResetTimers.delete(button);
   }, 1600);
 
@@ -77,7 +89,6 @@ export function createProductCard(product, options = {}) {
   card.dataset.productId = product.id;
   card.dataset.category = product.category;
 
-  // 1. Consistent 4:5 Media Container
   const media = document.createElement("div");
   media.className = "product-card__media";
 
@@ -100,7 +111,6 @@ export function createProductCard(product, options = {}) {
   }
   card.appendChild(media);
 
-  // 2. Category Label & Tabular Price Row (L3.T4)
   const meta = document.createElement("div");
   meta.className = "product-card__meta";
 
@@ -115,7 +125,6 @@ export function createProductCard(product, options = {}) {
   meta.append(category, price);
   card.appendChild(meta);
 
-  // 3. Product Name & Short Description Directly Below Name (L3.T3)
   const name = document.createElement("h3");
   name.className = "product-card__name";
   name.textContent = product.name;
@@ -126,7 +135,6 @@ export function createProductCard(product, options = {}) {
   shortDesc.textContent = product.short;
   card.appendChild(shortDesc);
 
-  // 4. Card Actions: Add to Cart (L3.T2, L4.T1) + View Details Toggle (L4.T4)
   const actions = document.createElement("div");
   actions.className = "product-card__actions";
 
@@ -138,7 +146,7 @@ export function createProductCard(product, options = {}) {
 
   const plusIcon = createActionIcon("plus");
   const checkIcon = createActionIcon("check");
-  checkIcon.hidden = true;
+  setHidden(checkIcon, true);
   const addLabel = document.createElement("span");
   addLabel.className = "product-card__add-label";
   addLabel.textContent = "Add to cart";
@@ -156,7 +164,6 @@ export function createProductCard(product, options = {}) {
   actions.append(addBtn, detailsBtn);
   card.appendChild(actions);
 
-  // 5. Expandable Additional Details Panel (L4.T4)
   const panel = document.createElement("div");
   panel.className = "product-card__details-panel";
   panel.id = detailsId;
@@ -197,7 +204,6 @@ export function toggleProductDetails(button) {
 
   if (nextExpanded) {
     panel.hidden = false;
-    // Allow layout frame so CSS grid-row transition animates smoothly from 0fr -> 1fr
     window.requestAnimationFrame(() => {
       panel.classList.add("is-open");
     });
@@ -217,13 +223,21 @@ export function toggleProductDetails(button) {
 }
 
 /**
- * Renders an array of products into the catalogue grid container.
+ * Renders filtered products into the catalogue grid and updates live count.
  */
-export function renderCatalogue(container, products) {
-  if (!container) return;
+export function renderCatalogue(container, products, activeCategory = "All") {
+  if (!container) return [];
+  const filtered =
+    activeCategory === "All"
+      ? products
+      : products.filter((item) => item.category === activeCategory);
+
   const fragment = document.createDocumentFragment();
-  products.forEach((product, index) => {
-    fragment.appendChild(createProductCard(product, { isFeatured: index === 0 }));
+  filtered.forEach((product) => {
+    fragment.appendChild(
+      createProductCard(product, { isFeatured: product.badge === "Signature" && product.id === "el-01" })
+    );
   });
   container.replaceChildren(fragment);
+  return filtered;
 }
