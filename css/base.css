@@ -77,10 +77,19 @@ ol {
   list-style: none;
 }
 
+/* Required so flex/svg elements always respect the native HTML hidden attribute */
+[hidden] {
+  display: none !important;
+}
+
 /* Visible keyboard focus ring across all interactive elements */
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+.contact-success:focus:not(:focus-visible) {
+  outline: none;
 }
 
 /* Skip link for keyboard and screen-reader users */

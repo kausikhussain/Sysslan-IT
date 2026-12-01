@@ -36,8 +36,9 @@
       </nav>
 
       <div class="header-actions">
-        <a class="bag-btn" href="#products" aria-label="Inspect catalogue">
-          <span>Catalogue</span>
+        <a class="bag-btn" href="#products" aria-label="View bag count and products">
+          <span>Bag</span>
+          <span class="bag-btn__count tnum" id="cart-count" aria-live="polite">0</span>
         </a>
       </div>
     </div>
@@ -250,22 +251,89 @@
       </div>
     </section>
 
-    <!-- Contact Placeholder (Level 2 Static Section) -->
+    <!-- Contact Section (Level 4 Validated Client-Side Form) -->
     <section class="section" id="contact" aria-labelledby="contact-heading">
       <div class="container editorial-grid contact-grid">
         <div class="contact__info">
           <span class="eyebrow">05 / Correspondence</span>
           <h2 class="section-heading" id="contact-heading">Studio <em>Inquiries</em></h2>
           <p class="section-header-split__copy">
-            Placeholder correspondence details configured for the LINTEL frontend demonstration.
+            Have questions about object specifications or materials? Use this interactive frontend
+            demonstration form to test client-side validation and confirmation feedback.
           </p>
+          <dl class="contact__meta">
+            <div>
+              <dt class="contact__meta-label">Email (Placeholder)</dt>
+              <dd>hello@example.com</dd>
+            </div>
+            <div>
+              <dt class="contact__meta-label">Location</dt>
+              <dd>Address: placeholder</dd>
+            </div>
+            <div>
+              <dt class="contact__meta-label">Hours</dt>
+              <dd>Mon&ndash;Fri, 09:00&ndash;18:00 (demo schedule)</dd>
+            </div>
+          </dl>
         </div>
+
         <div class="contact__panel">
-          <p class="footer__meta-text" style="color: var(--color-ink-muted);">
-            Email (placeholder): <strong>hello@example.com</strong><br>
-            Location: <strong>Address: placeholder</strong><br>
-            Hours: <strong>Mon&ndash;Fri, 09:00&ndash;18:00 (demo schedule)</strong>
-          </p>
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="field">
+              <label class="field__label" for="contact-name">Full name</label>
+              <input
+                class="field__input"
+                id="contact-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                aria-describedby="contact-name-error"
+              >
+              <p class="field__error" id="contact-name-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="contact-email">Email address</label>
+              <input
+                class="field__input"
+                id="contact-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                aria-describedby="contact-email-error"
+              >
+              <p class="field__error" id="contact-email-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="contact-message">Message</label>
+              <textarea
+                class="field__textarea"
+                id="contact-message"
+                name="message"
+                required
+                aria-describedby="contact-message-error"
+              ></textarea>
+              <p class="field__error" id="contact-message-error" role="alert"></p>
+            </div>
+
+            <button class="btn btn--primary" type="submit">Send inquiry (demo)</button>
+            <p class="contact-form__caption">Frontend demonstration. Your message is not sent or stored.</p>
+          </form>
+
+          <div class="contact-success" id="contact-success" tabindex="-1" hidden>
+            <span class="eyebrow">Demo Confirmation</span>
+            <h3 class="product-card__name">Thank you, <span id="contact-success-name">visitor</span>.</h3>
+            <p class="section-header-split__copy">
+              Your inputs passed client-side validation. Because this is a static frontend
+              demonstration, no message was transmitted or stored.
+            </p>
+            <div>
+              <button class="btn btn--secondary" type="button" id="contact-reset">Send another message</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

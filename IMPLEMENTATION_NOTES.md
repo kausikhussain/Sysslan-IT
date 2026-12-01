@@ -26,3 +26,13 @@ This document explains the architectural, design, and engineering choices made a
 - **Structured Catalogue (`js/data/products.js`):** Stores 12 sample products (4 Electronics, 4 Clothing, 4 Accessories) with a uniform schema (`id`, `name`, `category`, `price`, `currency`, `image`, `imageAlt`, `short`, `details[]`, `badge`).
 - **Single Reusable Card Factory (`js/catalogue.js`):** `createProductCard(product)` creates all 12 cards programmatically using `document.createElement` and `textContent`, ensuring structural consistency across categories without duplicating HTML markup or risking raw HTML injection.
 - **Row Rhythm Guard:** Product cards keep `align-items: start` on the grid with a consistent `min-height: 3.2em` on `.product-card__short` so cards align cleanly across every row while allowing independent vertical expansion for product details in Level 4.
+
+---
+
+## Level 4 — Vanilla JS Interactivity & Form Validation
+
+- **Delegated Catalogue Events (`js/app.js`, `js/catalogue.js`):** One delegated click listener on `#catalogue-grid` handles both Add-to-Cart and View-Details toggles for all 12 cards without binding 24 separate handlers or inline attributes.
+- **Button Visual Feedback (`triggerAddButtonFeedback`):** Clicking `"Add to cart"` transitions the button to `.is-added` (deep cypress `#2c4a3b`), swaps the `+` icon to `✓`, updates the label to `"Added"`, and resets cleanly after `1600ms` via a `WeakMap` timer keyed per button.
+- **Demo Cart State (`js/cart.js`):** Maintains a plain array of `{ id, qty }` synced via `subscribeCart` and guarded by `try/catch` around `localStorage` so disabled browser storage safely falls back to memory.
+- **Smooth Details Accordion (`toggleProductDetails`):** Pairs `aria-expanded`, `aria-controls`, and CSS `grid-template-rows: 0fr -> 1fr` transitions for silky height expansion while keeping hidden panels non-tabbable via `[hidden]`.
+- **Accessible Contact Validation (`js/contact.js`):** Uses `novalidate` with explicit error `<p role="alert">` elements linked via `aria-describedby`, marks failing inputs `aria-invalid="true"`, moves focus to the first failing input, and includes a persistent disclaimer (`Frontend demonstration. Your message is not sent or stored.`).
