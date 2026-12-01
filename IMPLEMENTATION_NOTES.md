@@ -18,3 +18,11 @@ This document explains the architectural, design, and engineering choices made a
 - **Typography Pairing:** Uses `Cormorant Garamond` (with italic accent spans) for editorial display headlines and `Plus Jakarta Sans` for UI copy and tabular-figure pricing (`.tnum`), loaded in a single Google Fonts request with `display=swap` and native fallbacks.
 - **Product Card Discipline (`css/components.css`):** Cards use a `1px solid var(--color-border)` hairline border, `24px` (`--space-4` / `1rem`) inner padding, and an `aspect-ratio: 4 / 5` media box with `object-fit: cover` so every card aligns symmetrically regardless of viewport width.
 - **Section Cadence:** Alternates light ivory, recessed limestone, editorial mosaic collections, dark inverse architectural storytelling, and a dark architectural footer so no two consecutive bands feel identical.
+
+---
+
+## Level 3 — Data-Driven Product Display
+
+- **Structured Catalogue (`js/data/products.js`):** Stores 12 sample products (4 Electronics, 4 Clothing, 4 Accessories) with a uniform schema (`id`, `name`, `category`, `price`, `currency`, `image`, `imageAlt`, `short`, `details[]`, `badge`).
+- **Single Reusable Card Factory (`js/catalogue.js`):** `createProductCard(product)` creates all 12 cards programmatically using `document.createElement` and `textContent`, ensuring structural consistency across categories without duplicating HTML markup or risking raw HTML injection.
+- **Row Rhythm Guard:** Product cards keep `align-items: start` on the grid with a consistent `min-height: 3.2em` on `.product-card__short` so cards align cleanly across every row while allowing independent vertical expansion for product details in Level 4.

@@ -194,6 +194,7 @@
   line-height: 1.55;
   color: var(--color-ink-muted);
   margin-bottom: var(--space-4);
+  min-height: 3.2em;
   flex-grow: 1;
 }
 

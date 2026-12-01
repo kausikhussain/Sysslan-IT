@@ -206,80 +206,20 @@
       </div>
     </section>
 
-    <!-- Product Display Section (Level 2 Static Styled Cards) -->
+    <!-- Product Display Section (Level 3 Data-Driven 12-Product Catalogue) -->
     <section class="section section--stone" id="products" aria-labelledby="products-heading">
       <div class="container">
         <div class="section-header-split">
           <div>
-            <span class="eyebrow">03 / Styled Preview</span>
+            <span class="eyebrow">03 / Full Catalogue</span>
             <h2 class="section-heading" id="products-heading">Selected <em>Objects</em></h2>
           </div>
           <p class="section-header-split__copy">
-            Level 2 visual layout demonstrating hairline borders, spacing, typography, and 4:5 image ratios.
+            Twelve curated objects across Electronics, Clothing, and Accessories rendered from structured data.
           </p>
         </div>
 
-        <div class="catalogue-grid">
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                class="product-card__img"
-                src="assets/images/el-01-speaker-480w.webp"
-                srcset="assets/images/el-01-speaker-480w.webp 480w, assets/images/el-01-speaker-800w.webp 800w"
-                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 44vw, 29vw"
-                width="480"
-                height="600"
-                loading="lazy"
-                alt="Monolith Desk Speaker 01 in bead-blasted aluminum with wool-felt acoustic grille"
-              >
-            </div>
-            <div class="product-card__meta">
-              <span class="product-card__category">Sample Piece</span>
-              <span class="product-card__price tnum">$340.00</span>
-            </div>
-            <h3 class="product-card__name">Monolith Desk Speaker 01</h3>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                class="product-card__img"
-                src="assets/images/cl-01-overshirt-480w.webp"
-                srcset="assets/images/cl-01-overshirt-480w.webp 480w, assets/images/cl-01-overshirt-800w.webp 800w"
-                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 44vw, 29vw"
-                width="480"
-                height="600"
-                loading="lazy"
-                alt="Architectural Twill Overshirt in heavyweight unbleached organic cotton on black steel hanger"
-              >
-            </div>
-            <div class="product-card__meta">
-              <span class="product-card__category">Sample Piece</span>
-              <span class="product-card__price tnum">$210.00</span>
-            </div>
-            <h3 class="product-card__name">Architectural Twill Overshirt</h3>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                class="product-card__img"
-                src="assets/images/ac-03-satchel-480w.webp"
-                srcset="assets/images/ac-03-satchel-480w.webp 480w, assets/images/ac-03-satchel-800w.webp 800w"
-                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 44vw, 29vw"
-                width="480"
-                height="600"
-                loading="lazy"
-                alt="Pebbled Grain Studio Satchel in warm grey-taupe leather with steel buckle hardware"
-              >
-            </div>
-            <div class="product-card__meta">
-              <span class="product-card__category">Sample Piece</span>
-              <span class="product-card__price tnum">$285.00</span>
-            </div>
-            <h3 class="product-card__name">Pebbled Grain Studio Satchel</h3>
-          </article>
-        </div>
+        <div class="catalogue-grid" id="catalogue-grid"></div>
       </div>
     </section>
 
@@ -375,5 +315,6 @@
       </div>
     </div>
   </footer>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
