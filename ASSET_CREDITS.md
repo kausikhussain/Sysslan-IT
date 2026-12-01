@@ -10,7 +10,7 @@ Generated specifically for the LINTEL fictional storefront demo using AI studio 
 
 | File Prefix | Subject | Aspect & Sizes | License / Status |
 |---|---|---|---|
-| `assets/images/hero-lintel-*w.webp` | Editorial still-life composition (anodized desk speaker, folded organic cotton twill garment, leather folio on travertine blocks) | 4:5 (`640w`, `1080w`) | Original generated asset for LINTEL demo |
+| `assets/images/hero-lintel-*w.webp` | Editorial still-life composition (anodized desk speaker, folded organic cotton twill garment, leather folio on travertine blocks) | 4:5 (`640w`, `760w`, `1080w`) | Original generated asset for LINTEL demo |
 | `assets/images/brand-intro-*w.webp` | Tactile materials vignette (cotton twill swatch, solid brass cylinder, anodized aluminum block on travertine) | 3:4 (`480w`, `840w`) | Original generated asset for LINTEL demo |
 | `assets/images/el-01-speaker-*w.webp` | Monolith Desk Speaker 01 — bead-blasted aluminum speaker with wool-felt grille & knurled brass dial | 4:5 (`480w`, `800w`) | Original generated asset for LINTEL demo |
 | `assets/images/el-02-luminaire-*w.webp` | Cantilever Task Luminaire — counterweighted solid-brass & matte-black desk lamp | 4:5 (`480w`, `800w`) | Original generated asset for LINTEL demo |

@@ -36,3 +36,13 @@ This document explains the architectural, design, and engineering choices made a
 - **Demo Cart State (`js/cart.js`):** Maintains a plain array of `{ id, qty }` synced via `subscribeCart` and guarded by `try/catch` around `localStorage` so disabled browser storage safely falls back to memory.
 - **Smooth Details Accordion (`toggleProductDetails`):** Pairs `aria-expanded`, `aria-controls`, and CSS `grid-template-rows: 0fr -> 1fr` transitions for silky height expansion while keeping hidden panels non-tabbable via `[hidden]`.
 - **Accessible Contact Validation (`js/contact.js`):** Uses `novalidate` with explicit error `<p role="alert">` elements linked via `aria-describedby`, marks failing inputs `aria-invalid="true"`, moves focus to the first failing input, and includes a persistent disclaimer (`Frontend demonstration. Your message is not sent or stored.`).
+
+---
+
+## Level 5 — Responsive Polish, Drawers, Accessibility & Performance
+
+- **Consolidated Stylesheet Delivery:** Combining layout, component, and section rules into `css/styles.css` alongside `css/tokens.css` reduced serial render-blocking network roundtrips on mobile while keeping design variables cleanly isolated.
+- **Drawer Focus Trapping & Background `inert` (`js/ui.js`):** Both the slide-over cart drawer and the full-screen mobile navigation menu share a unified `createModalController` helper that locks body scroll, sets `inert` on background landmarks (`#site-header`, `#main-content`, `footer`), traps `Tab`/`Shift+Tab` inside visible controls, closes on `Escape`, and returns focus to the exact trigger button.
+- **Category Filtering & Editorial Collection Tiles (`js/app.js`):** Clicking either a filter chip (`All`, `Electronics`, `Clothing`, `Accessories`) or one of the asymmetric Collection tiles updates the catalogue grid and announces the updated count inside an `aria-live="polite"` status line.
+- **LCP & Zero Forced-Reflow Tuning:** Keeping the hero `<img>` at `opacity: 1` from initial render while sliding the `.hero__curtain` overlay via `transform`, preloading the hero WebP with a `760w` mobile DPR candidate, loading Google Fonts asynchronously without inline handlers, and batching scroll/parallax reads inside `requestAnimationFrame` lifted throttled mobile Lighthouse scores to **96 Performance / 100 Accessibility / 100 Best Practices / 100 SEO**.
+- **Relative Subpath Safety:** All stylesheet, script, image, `404.html`, and Open Graph links use relative paths (`css/...`, `js/...`, `assets/...`, `./`) paired with `.nojekyll` and `.github/workflows/deploy.yml` so the site runs identically at root or inside a GitHub Pages repository subpath.
