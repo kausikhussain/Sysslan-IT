@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LINTEL — Architectural Everyday Objects (Demo Store)</title>
+  <meta name="description" content="LINTEL is a fictional architectural e-commerce storefront demonstration featuring curated electronics, clothing, and carry accessories.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <!-- Minimal readable baseline for Level 1 semantic HTML inspection only -->
+  <style>
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+      color: #181715;
+      background-color: #faf8f3;
+    }
+    header, main, section, footer {
+      margin-bottom: 2.5rem;
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      gap: 1.25rem;
+    }
+    article.product-card {
+      border: 1px solid #d8d1c5;
+      padding: 1rem;
+      max-width: 340px;
+    }
+    article.product-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-bottom: 0.75rem;
+    }
+    footer {
+      border-top: 1px solid #d8d1c5;
+      padding-top: 1rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="home">
+    <h1>LINTEL</h1>
+    <p>Objects of proportion for studio, wardrobe, and transit. <em>(Frontend demo store)</em></p>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">Curated Material Study</h2>
+      <p>
+        LINTEL is a fictional editorial store concept created to demonstrate semantic HTML
+        foundations across electronics, clothing, and carry accessories.
+      </p>
+    </section>
+
+    <section id="products" aria-labelledby="products-heading">
+      <h2 id="products-heading">Featured Product</h2>
+      <div class="catalogue-grid">
+        <article class="product-card">
+          <img
+            src="assets/images/el-01-speaker-480w.webp"
+            srcset="assets/images/el-01-speaker-480w.webp 480w, assets/images/el-01-speaker-800w.webp 800w"
+            sizes="(max-width: 600px) 100vw, 340px"
+            width="480"
+            height="600"
+            alt="Monolith Desk Speaker 01 in bead-blasted aluminum with wool-felt acoustic grille and brass volume dial"
+          >
+          <p class="product-card__category">Electronics</p>
+          <h3 class="product-card__name">Monolith Desk Speaker 01</h3>
+          <p class="product-card__price">$340.00</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact (Placeholder)</h2>
+      <p>Inquiries (demo): hello@example.com — Address: placeholder studio details.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 LINTEL — Fictional Storefront Demonstration. Built for Sysslan IT Solutions Web Development Internship.</p>
+  </footer>
+</body>
+</html>
