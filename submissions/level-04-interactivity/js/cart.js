@@ -29,7 +29,7 @@ function persistCart() {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cartItems));
   } catch {
-    // Storage disabled or full: keep in-memory array safely.
+    // Storage disabled or full: keep in-memory state safely.
   }
 }
 
@@ -92,6 +92,13 @@ export function updateQty(productId, delta) {
 
 export function removeItem(productId) {
   cartItems = cartItems.filter((item) => item.id !== productId);
+  persistCart();
+  notify();
+}
+
+export function clearCart() {
+  if (!cartItems.length) return;
+  cartItems = [];
   persistCart();
   notify();
 }

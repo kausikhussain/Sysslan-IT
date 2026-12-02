@@ -1,5 +1,5 @@
 /**
- * Client-side Contact Form Validation & Honest Demo Submission (L4.T3)
+ * Client-side Contact Form Validation, Live Character Aid & Demo Submission (L4.T3)
  * Validates Full Name, Email format, and Message minimum length without transmitting data.
  */
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -10,8 +10,24 @@ export function initContactForm() {
   const successBox = document.getElementById("contact-success");
   const resetBtn = document.getElementById("contact-reset");
   const summaryName = document.getElementById("contact-success-name");
+  const charCountEl = document.getElementById("contact-char-count");
+  const messageInput = document.getElementById("contact-message");
 
   if (!form || !successBox) return;
+
+  function updateCharCounter() {
+    if (!charCountEl || !messageInput) return;
+    const len = messageInput.value.trim().length;
+    charCountEl.textContent =
+      len >= MIN_MESSAGE_LENGTH
+        ? `${len} chars \u2713`
+        : `${len} / ${MIN_MESSAGE_LENGTH} min chars`;
+  }
+
+  if (messageInput) {
+    messageInput.addEventListener("input", updateCharCounter);
+    updateCharCounter();
+  }
 
   const fields = [
     {
@@ -34,7 +50,7 @@ export function initContactForm() {
       }
     },
     {
-      input: document.getElementById("contact-message"),
+      input: messageInput,
       errorEl: document.getElementById("contact-message-error"),
       validate(value) {
         const trimmed = value.trim();
@@ -56,7 +72,6 @@ export function initContactForm() {
     }
   }
 
-  // Clear inline errors reactively once the user corrects an invalid field
   fields.forEach((field) => {
     field.input.addEventListener("input", () => {
       if (field.input.getAttribute("aria-invalid") === "true") {
@@ -96,6 +111,7 @@ export function initContactForm() {
     resetBtn.addEventListener("click", () => {
       form.reset();
       fields.forEach((field) => setFieldError(field, ""));
+      updateCharCounter();
       successBox.hidden = true;
       form.hidden = false;
       fields[0]?.input.focus();

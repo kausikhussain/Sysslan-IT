@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LINTEL — Architectural Everyday Objects</title>
-  <meta name="description" content="LINTEL — editorial commerce showcase featuring architectural electronics, natural-fiber clothing, and carry accessories.">
-  <meta property="og:title" content="LINTEL — Architectural Everyday Objects">
-  <meta property="og:description" content="Curated electronics, clothing, and carry accessories presented in a warm architectural storefront study.">
+  <title>LINTEL — Architectural Objects, Tailor-Made Apparel &amp; Carry</title>
+  <meta name="description" content="LINTEL — cinematic editorial e-commerce demonstration featuring architectural electronics, tailored natural-fiber garments, and bridle carry accessories.">
+  <meta property="og:title" content="LINTEL — Architectural Objects, Apparel &amp; Carry">
+  <meta property="og:description" content="A luxury editorial storefront study uniting machined electronics, structured twill tailoring, and vegetable-tanned carry.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/images/hero-lintel-1080w.webp">
+  <meta property="og:image" content="assets/images/hero-campaign-1440w.webp">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link
     rel="preload"
     as="image"
-    href="assets/images/hero-lintel-640w.webp"
-    imagesrcset="assets/images/hero-lintel-640w.webp 640w, assets/images/hero-lintel-760w.webp 760w, assets/images/hero-lintel-1080w.webp 1080w"
-    imagesizes="(max-width: 768px) 92vw, 42vw"
+    href="assets/images/hero-campaign-1440w.webp"
+    imagesrcset="assets/images/hero-campaign-800w.webp 800w, assets/images/hero-campaign-1440w.webp 1440w"
+    imagesizes="100vw"
     fetchpriority="high"
   >
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,12 +24,12 @@
     id="google-fonts"
     rel="stylesheet"
     media="print"
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
   >
   <noscript>
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     >
   </noscript>
   <script>
@@ -46,7 +46,7 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- 1. Floating Scroll-Aware Header -->
+  <!-- Scroll-Aware Architectural Header -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="wordmark" href="#home" aria-label="LINTEL home">
@@ -57,8 +57,9 @@
       <nav class="site-nav" aria-label="Primary navigation">
         <ul class="site-nav__list">
           <li><a class="site-nav__link is-active" href="#home" aria-current="location">Home</a></li>
-          <li><a class="site-nav__link" href="#about">About</a></li>
+          <li><a class="site-nav__link" href="#about">Story</a></li>
           <li><a class="site-nav__link" href="#collections">Collections</a></li>
+          <li><a class="site-nav__link" href="#new-arrivals">Arrivals</a></li>
           <li><a class="site-nav__link" href="#products">Products</a></li>
           <li><a class="site-nav__link" href="#contact">Contact</a></li>
         </ul>
@@ -78,7 +79,7 @@
           </svg>
           <span>Bag</span>
           <span class="bag-btn__count tnum" id="cart-count" aria-live="polite">0</span>
-          <span class="sr-only"> items in bag, open bag drawer</span>
+          <span class="sr-only"> items in demo bag, open shopping bag drawer</span>
         </button>
 
         <button
@@ -95,9 +96,10 @@
         </button>
       </div>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <!-- Accessible Full-Screen Mobile Menu -->
+  <!-- Full-Screen Editorial Mobile Navigation Drawer -->
   <div
     class="mobile-menu"
     id="mobile-menu"
@@ -122,112 +124,190 @@
     <nav aria-label="Mobile navigation">
       <ul class="mobile-menu__links">
         <li><a class="mobile-menu__link" href="#home">Home</a></li>
-        <li><a class="mobile-menu__link" href="#about">About</a></li>
+        <li><a class="mobile-menu__link" href="#about">Story</a></li>
         <li><a class="mobile-menu__link" href="#collections">Collections</a></li>
+        <li><a class="mobile-menu__link" href="#new-arrivals">New Arrivals</a></li>
         <li><a class="mobile-menu__link" href="#products">Products</a></li>
         <li><a class="mobile-menu__link" href="#contact">Contact</a></li>
       </ul>
     </nav>
 
-    <p class="mobile-menu__note">LINTEL &mdash; Fictional Editorial Commerce Study (Demo Storefront)</p>
+    <p class="mobile-menu__note">LINTEL &mdash; Fictional Luxury Editorial Storefront Demonstration</p>
   </div>
 
   <main id="main-content">
-    <!-- 2. Hero + Signature Moment -->
-    <section class="hero" id="home">
-      <div class="container editorial-grid hero__grid">
-        <div class="hero__copy">
-          <span class="eyebrow">Edition 01 &mdash; Demo Storefront</span>
-          <h1 class="hero__title">Objects of <em>quiet</em> permanence.</h1>
-          <p class="hero__statement">
-            An architectural study in everyday electronics, structured natural-fiber clothing, and
-            solid carry accessories. Curated as sample editorial work for LINTEL.
-          </p>
-          <div class="hero__cta-row">
-            <a class="btn btn--primary" href="#products">Shop the collection</a>
-            <a class="btn btn--secondary" href="#about">Discover</a>
+    <!-- Hero — Full-Bleed Obsidian Chiaroscuro Campaign Stage -->
+    <section class="chapter--obsidian hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__backdrop" aria-hidden="true">
+        <img
+          class="hero__backdrop-img"
+          src="assets/images/hero-campaign-1440w.webp"
+          srcset="assets/images/hero-campaign-800w.webp 800w, assets/images/hero-campaign-1440w.webp 1440w"
+          sizes="100vw"
+          width="1440"
+          height="810"
+          fetchpriority="high"
+          alt=""
+        >
+        <div class="hero__vignette"></div>
+      </div>
+
+      <div class="container hero__main">
+        <div class="editorial-grid hero__grid">
+          <div class="hero__copy">
+            <div class="hero__kicker-row">
+              <span class="eyebrow">Edition 01 &mdash; Architectural Study</span>
+              <span class="hero__season-tag">Frontend Demo Archive</span>
+            </div>
+            <h1 class="hero__title" id="hero-title">
+              Objects of <em>quiet</em> permanence.
+            </h1>
+            <p class="hero__statement">
+              Sculpted anodized acoustics, dry-waxed Japanese tailoring, and bridle leather carry
+              engineered under a single architectural discipline.
+            </p>
+            <div class="hero__cta-row">
+              <a class="btn btn--copper" href="#products">Shop the Catalogue</a>
+              <a class="btn btn--ghost-light" href="#collections">Explore Campaigns</a>
+            </div>
           </div>
-          <dl class="hero__specs">
-            <div>
-              <dt class="hero__spec-label">Categories</dt>
+
+          <div class="hero__visual">
+            <div class="hero__stage">
+              <div class="hero__frame">
+                <img
+                  class="hero__img"
+                  id="hero-plate-img"
+                  src="assets/images/col-electronics-dark-480w.webp"
+                  srcset="assets/images/col-electronics-dark-480w.webp 480w, assets/images/col-electronics-dark-800w.webp 800w"
+                  sizes="(max-width: 720px) 92vw, 420px"
+                  width="480"
+                  height="600"
+                  alt="Monolith Desk Speaker 01 milled dark aluminum prism with knurled solid brass top dial on black soapstone"
+                >
+                <div class="hero__curtain" aria-hidden="true"></div>
+              </div>
+              <div class="hero__plaque">
+                <span class="hero__plaque-kicker" id="hero-plate-kicker">Plate 01 &middot; Electronics</span>
+                <span class="hero__plaque-title" id="hero-plate-title">Monolith Brass &amp; Basalt Study</span>
+              </div>
+            </div>
+
+            <div class="hero__switcher" id="hero-plate-switcher" role="group" aria-label="Switch hero editorial plate">
+              <button class="hero__plate-btn tnum" type="button" data-plate="0" aria-pressed="true">01 Audio</button>
+              <button class="hero__plate-btn tnum" type="button" data-plate="1" aria-pressed="false">02 Atelier</button>
+              <button class="hero__plate-btn tnum" type="button" data-plate="2" aria-pressed="false">03 Plinth</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__ledger">
+        <div class="container">
+          <dl class="hero__ledger-grid">
+            <div class="hero__ledger-cell">
+              <dt class="hero__spec-label">01 / Disciplines</dt>
               <dd class="hero__spec-val">Electronics &middot; Clothing &middot; Carry</dd>
             </div>
-            <div>
-              <dt class="hero__spec-label">Materials</dt>
-              <dd class="hero__spec-val">6061 Alloy &middot; Twill &middot; Bridle</dd>
+            <div class="hero__ledger-cell">
+              <dt class="hero__spec-label">02 / Edition Count</dt>
+              <dd class="hero__spec-val tnum">12 Curated Study Pieces</dd>
             </div>
-            <div>
-              <dt class="hero__spec-label">Status</dt>
-              <dd class="hero__spec-val">Frontend Demo Study</dd>
+            <div class="hero__ledger-cell">
+              <dt class="hero__spec-label">03 / Primary Matter</dt>
+              <dd class="hero__spec-val">6061 Alloy &middot; 340 gsm Twill &middot; Bridle</dd>
+            </div>
+            <div class="hero__ledger-cell">
+              <dt class="hero__spec-label">04 / Scope</dt>
+              <dd class="hero__spec-val">Fictional Frontend Demonstration</dd>
             </div>
           </dl>
         </div>
-
-        <div class="hero__visual">
-          <div class="hero__stage">
-            <div class="hero__frame">
-              <img
-                class="hero__img"
-                src="assets/images/hero-lintel-640w.webp"
-                srcset="assets/images/hero-lintel-640w.webp 640w, assets/images/hero-lintel-760w.webp 760w, assets/images/hero-lintel-1080w.webp 1080w"
-                sizes="(max-width: 768px) 92vw, 42vw"
-                width="640"
-                height="800"
-                fetchpriority="high"
-                alt="Minimalist aluminum desk speaker, folded unbleached cotton overshirt, and chestnut leather folio arranged on stepped travertine stone blocks"
-              >
-              <div class="hero__curtain" aria-hidden="true"></div>
-            </div>
-            <div class="hero__plaque">
-              <span class="hero__plaque-kicker">Signature Study</span>
-              <span class="hero__plaque-title">Monolith &amp; Material Vignette</span>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- 3. Brand Introduction -->
-    <section class="section section--stone" id="about" aria-labelledby="about-heading">
-      <div class="container editorial-grid" data-reveal>
-        <div class="intro__aside">
-          <span class="eyebrow">01 / Sample Narrative</span>
-          <p class="intro__note">Clearly marked demonstration editorial copy for the fictional LINTEL brand.</p>
-        </div>
-        <div class="intro__body">
-          <h2 class="intro__manifesto" id="about-heading">
-            Proportion outlasts ornament. Every surface carries deliberate mass, calm grain, and legible utility.
+    <!-- Section A — Brand Introduction (Gallery Ivory Contrast Spread) -->
+    <section class="chapter chapter--ivory" id="about" aria-labelledby="about-heading">
+      <div class="container" data-reveal>
+        <div class="about-manifesto-wrap">
+          <span class="eyebrow">01 / Brand Philosophy &mdash; Demo Editorial</span>
+          <h2 class="about-manifesto" id="about-heading">
+            Proportion outlasts ornament. Every surface carries deliberate mass, <em>calm grain</em>, and honest utility.
           </h2>
-          <p class="intro__copy">
-            LINTEL brings together a curated study of daily objects defined by honest materials and
-            quiet geometry. Across anodized acoustic instruments, heavyweight organic textiles, and
-            vegetable-tanned carry goods, every fictional piece favors longevity over seasonal noise.
-          </p>
         </div>
-        <figure class="intro__media">
-          <img
-            src="assets/images/brand-intro-480w.webp"
-            srcset="assets/images/brand-intro-480w.webp 480w, assets/images/brand-intro-840w.webp 840w"
-            sizes="(max-width: 768px) 92vw, 30vw"
-            width="480"
-            height="640"
-            loading="lazy"
-            alt="Unbleached cotton twill textile, turned solid brass cylinder, and brushed aluminum block resting in warm sunlight on travertine"
-          >
-        </figure>
+
+        <div class="editorial-grid about-columns">
+          <div class="about-story-col">
+            <p class="about-copy">
+              LINTEL rejects seasonal clutter in favor of three focused chapters of daily architecture. Across
+              acoustic desktop instruments, dense natural-fiber garments, and vegetable-tanned carry goods,
+              each fictional object in this showcase is built to reward quiet proximity.
+            </p>
+
+            <ol class="pillar-list">
+              <li class="pillar-item">
+                <span class="pillar-item__num tnum">01</span>
+                <div>
+                  <h3 class="pillar-item__title">Acoustic &amp; Structural Mass</h3>
+                  <p class="pillar-item__desc">Bead-blasted 6061 aluminum enclosures, knurled unlacquered brass controls, and weighted bases.</p>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-item__num tnum">02</span>
+                <div>
+                  <h3 class="pillar-item__title">Unbleached Fiber Tailoring</h3>
+                  <p class="pillar-item__desc">Heavyweight 340 gsm Japanese organic cotton twill, Scottish waxed poplin, and fine merino.</p>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-item__num tnum">03</span>
+                <div>
+                  <h3 class="pillar-item__title">Hand-Burnished Carry Goods</h3>
+                  <p class="pillar-item__desc">Full-grain bridle wraps, Italian leather folios, and 18 oz shuttle-loomed cotton canvas.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <figure class="about-collage">
+            <div class="about-collage__primary">
+              <img
+                src="assets/images/brand-intro-480w.webp"
+                srcset="assets/images/brand-intro-480w.webp 480w, assets/images/brand-intro-840w.webp 840w"
+                sizes="(max-width: 860px) 90vw, 38vw"
+                width="480"
+                height="600"
+                loading="lazy"
+                alt="Unbleached cotton twill swatch, turned solid brass cylinder, and anodized aluminum block on limestone"
+              >
+            </div>
+            <div class="about-collage__inset">
+              <img
+                src="assets/images/materials-macro-480w.webp"
+                srcset="assets/images/materials-macro-480w.webp 480w, assets/images/materials-macro-840w.webp 840w"
+                sizes="(max-width: 860px) 48vw, 22vw"
+                width="480"
+                height="600"
+                loading="lazy"
+                alt="Close-up macro arrangement of chunky merino wool knit, cavalry twill weave, solid brushed brass rod, and bridle leather strap on dark slate"
+              >
+            </div>
+            <figcaption class="about-collage__caption">Material Sample Index &mdash; Brass, Cavalry Twill &amp; Bridle</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- 4. Collections (3 Differently Sized Editorial Tiles) -->
-    <section class="section" id="collections" aria-labelledby="collections-heading">
+    <!-- Section B — Collection Discovery (Deep Forest Slate Triptych) -->
+    <section class="chapter chapter--forest" id="collections" aria-labelledby="collections-heading">
       <div class="container" data-reveal>
         <div class="section-header-split">
           <div>
-            <span class="eyebrow">02 / Disciplines</span>
-            <h2 class="section-heading" id="collections-heading">Curated <em>Collections</em></h2>
+            <span class="eyebrow">02 / Collection Discovery</span>
+            <h2 class="section-heading" id="collections-heading">Three <em>Disciplines</em></h2>
           </div>
           <p class="section-header-split__copy">
-            Select a discipline to filter the twelve-piece studio catalogue directly.
+            Enter a campaign chapter below to filter the twelve-piece studio archive directly by discipline.
           </p>
         </div>
 
@@ -239,20 +319,21 @@
           >
             <img
               class="collection-tile__img"
-              src="assets/images/col-electronics-480w.webp"
-              srcset="assets/images/col-electronics-480w.webp 480w, assets/images/col-electronics-800w.webp 800w"
-              sizes="(max-width: 768px) 92vw, 45vw"
+              src="assets/images/col-electronics-dark-480w.webp"
+              srcset="assets/images/col-electronics-dark-480w.webp 480w, assets/images/col-electronics-dark-800w.webp 800w"
+              sizes="(max-width: 720px) 84vw, 48vw"
               width="480"
               height="600"
               loading="lazy"
-              alt="Minimalist matte charcoal circular desk lamp beside an open book on a warm timber surface"
+              alt="Matte black aluminum desk speaker with wool-felt acoustic fabric and solid knurled brass dial in dramatic shadow"
             >
+            <span class="collection-tile__num tnum" aria-hidden="true">01</span>
             <div class="collection-tile__scrim">
               <div>
-                <span class="collection-tile__kicker">01 &middot; Studio Instruments (4 Pieces)</span>
+                <span class="collection-tile__kicker">01 &middot; Studio Instruments (04)</span>
                 <h3 class="collection-tile__title">Electronics</h3>
               </div>
-              <span class="collection-tile__cta">Filter Electronics</span>
+              <span class="collection-tile__cta">Explore Electronics &rarr;</span>
             </div>
           </button>
 
@@ -263,20 +344,21 @@
           >
             <img
               class="collection-tile__img"
-              src="assets/images/col-clothing-480w.webp"
-              srcset="assets/images/col-clothing-480w.webp 480w, assets/images/col-clothing-800w.webp 800w"
-              sizes="(max-width: 768px) 92vw, 45vw"
+              src="assets/images/col-clothing-dark-480w.webp"
+              srcset="assets/images/col-clothing-dark-480w.webp 480w, assets/images/col-clothing-dark-800w.webp 800w"
+              sizes="(max-width: 720px) 84vw, 44vw"
               width="480"
               height="600"
               loading="lazy"
-              alt="Neutral cream outerwear hanging on an architectural steel rail against fluted plaster with a stone sphere"
+              alt="Dry-waxed olive trench coat layered over unbleached Japanese cotton twill overshirt against dark charcoal plaster"
             >
+            <span class="collection-tile__num tnum" aria-hidden="true">02</span>
             <div class="collection-tile__scrim">
               <div>
-                <span class="collection-tile__kicker">02 &middot; Architectural Wardrobe (4 Pieces)</span>
+                <span class="collection-tile__kicker">02 &middot; Architectural Wardrobe (04)</span>
                 <h3 class="collection-tile__title">Clothing</h3>
               </div>
-              <span class="collection-tile__cta">Filter Clothing</span>
+              <span class="collection-tile__cta">Explore Clothing &rarr;</span>
             </div>
           </button>
 
@@ -287,123 +369,177 @@
           >
             <img
               class="collection-tile__img"
-              src="assets/images/col-accessories-600w.webp"
-              srcset="assets/images/col-accessories-600w.webp 600w, assets/images/col-accessories-1000w.webp 1000w"
-              sizes="(max-width: 768px) 92vw, 45vw"
+              src="assets/images/col-accessories-dark-600w.webp"
+              srcset="assets/images/col-accessories-dark-600w.webp 600w, assets/images/col-accessories-dark-1000w.webp 1000w"
+              sizes="(max-width: 720px) 84vw, 46vw"
               width="600"
               height="375"
               loading="lazy"
-              alt="Terracotta leather folio and tortoiseshell eyewear arranged beside an aluminum laptop"
+              alt="Chestnut bridle leather folio, tortoiseshell glasses, and waxed duck weekender with brass hardware on dark slate"
             >
+            <span class="collection-tile__num tnum" aria-hidden="true">03</span>
             <div class="collection-tile__scrim">
               <div>
-                <span class="collection-tile__kicker">03 &middot; Daily Carry (4 Pieces)</span>
+                <span class="collection-tile__kicker">03 &middot; Daily Carry (04)</span>
                 <h3 class="collection-tile__title">Accessories</h3>
               </div>
-              <span class="collection-tile__cta">Filter Accessories</span>
+              <span class="collection-tile__cta">Explore Accessories &rarr;</span>
             </div>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 5. Signature Products (Asymmetric Staggered Showcase) -->
-    <section class="section section--stone" id="signatures" aria-labelledby="signatures-heading">
-      <div class="container">
-        <div class="section-header-split" data-reveal>
+    <!-- Section C — New Arrivals Horizontal Runway (Honed Stone) -->
+    <section class="chapter chapter--stone" id="new-arrivals" aria-labelledby="arrivals-heading">
+      <div class="container" data-reveal>
+        <div class="section-header-split">
           <div>
-            <span class="eyebrow">03 / Highlights</span>
-            <h2 class="section-heading" id="signatures-heading">Signature <em>Pieces</em></h2>
+            <span class="eyebrow">03 / Latest Drop</span>
+            <h2 class="section-heading" id="arrivals-heading">New <em>Arrivals</em></h2>
+          </div>
+          <div class="rail-header-actions">
+            <button class="icon-btn" id="arrivals-prev" type="button" aria-label="Scroll new arrivals backward">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M10.5 3.5L5.5 8L10.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="arrivals-next" type="button" aria-label="Scroll new arrivals forward">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M5.5 3.5L10.5 8L5.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="arrivals-rail" id="arrivals-rail" tabindex="0" aria-label="New arrivals horizontal gallery"></div>
+      </div>
+    </section>
+
+    <!-- Section D — Signature Selection (Deep Burgundy Collector's Stage) -->
+    <section class="chapter chapter--burgundy" id="signatures" aria-labelledby="signatures-heading">
+      <div class="container" data-reveal>
+        <div class="section-header-split">
+          <div>
+            <span class="eyebrow">04 / Signature Edition</span>
+            <h2 class="section-heading" id="signatures-heading">Collector&rsquo;s <em>Selection</em></h2>
           </div>
           <p class="section-header-split__copy">
-            Three foundational designs spanning acoustic hardware, heavyweight twill, and bridle carry.
+            Inspect the three flagship designs defining the collection—with material provenance, full studio specifications, and direct bag actions.
           </p>
         </div>
 
-        <div class="signatures-list" id="signatures-list">
-          <article class="signature-row" data-reveal>
-            <div class="signature-row__media">
+        <div class="signature-stage">
+          <div class="signature-tabs" id="signature-tabs" role="tablist" aria-label="Select signature showcase item">
+            <button
+              class="signature-tab"
+              type="button"
+              role="tab"
+              id="sig-tab-0"
+              aria-selected="true"
+              aria-controls="signature-panel"
+              data-signature-index="0"
+            >
+              <span class="signature-tab__num tnum">01</span>
+              <span>
+                <span class="signature-tab__cat">Electronics &middot; Flagship</span>
+                <span class="signature-tab__name">Monolith Desk Speaker 01</span>
+              </span>
+            </button>
+
+            <button
+              class="signature-tab"
+              type="button"
+              role="tab"
+              id="sig-tab-1"
+              aria-selected="false"
+              aria-controls="signature-panel"
+              data-signature-index="1"
+            >
+              <span class="signature-tab__num tnum">02</span>
+              <span>
+                <span class="signature-tab__cat">Clothing &middot; Atelier</span>
+                <span class="signature-tab__name">Architectural Twill Overshirt</span>
+              </span>
+            </button>
+
+            <button
+              class="signature-tab"
+              type="button"
+              role="tab"
+              id="sig-tab-2"
+              aria-selected="false"
+              aria-controls="signature-panel"
+              data-signature-index="2"
+            >
+              <span class="signature-tab__num tnum">03</span>
+              <span>
+                <span class="signature-tab__cat">Accessories &middot; Carry</span>
+                <span class="signature-tab__name">Canvas &amp; Bridle Weekender</span>
+              </span>
+            </button>
+          </div>
+
+          <article
+            class="signature-panel"
+            id="signature-panel"
+            role="tabpanel"
+            aria-labelledby="sig-tab-0"
+          >
+            <div class="signature-panel__media">
               <img
-                src="assets/images/el-01-speaker-480w.webp"
-                srcset="assets/images/el-01-speaker-480w.webp 480w, assets/images/el-01-speaker-800w.webp 800w"
-                sizes="(max-width: 768px) 92vw, 45vw"
+                id="signature-img"
+                src="assets/images/el-01-speaker-800w.webp"
                 width="480"
                 height="600"
                 loading="lazy"
-                alt="Monolith Desk Speaker 01 in bead-blasted aluminum with wool-felt acoustic grille"
+                alt="Monolith Desk Speaker 01 in bead-blasted aluminum with wool-felt acoustic grille and brass top dial"
               >
             </div>
-            <div class="signature-row__body">
-              <span class="signature-row__num tnum">01</span>
-              <span class="product-card__category">Electronics &middot; Signature</span>
-              <h3 class="signature-row__title">Monolith Desk Speaker 01</h3>
-              <p class="signature-row__desc">
+            <div class="signature-panel__body">
+              <span class="signature-panel__num tnum" id="signature-num">01</span>
+              <span class="eyebrow" id="signature-kicker">Electronics &middot; Signature</span>
+              <h3 class="signature-panel__title" id="signature-title">Monolith Desk Speaker 01</h3>
+              <p class="signature-panel__desc" id="signature-desc">
                 Machined from solid 6061 aluminum with a tactile wool-felt baffle and a single weighted brass rotary attenuator.
               </p>
-              <p class="signature-row__price tnum">$340.00</p>
+              <dl class="signature-specs" id="signature-specs">
+                <div>
+                  <dt>Material</dt>
+                  <dd>6061 Anodized Alloy</dd>
+                </div>
+                <div>
+                  <dt>Output</dt>
+                  <dd>30W Class-D Custom Driver</dd>
+                </div>
+                <div>
+                  <dt>Control</dt>
+                  <dd>Weighted Knurled Brass</dd>
+                </div>
+                <div>
+                  <dt>Footprint</dt>
+                  <dd>184 &times; 112 &times; 98 mm</dd>
+                </div>
+              </dl>
+              <p class="signature-panel__price tnum" id="signature-price">$340.00</p>
               <div class="hero__cta-row">
-                <button class="product-card__add-btn" type="button" data-action="add-to-cart" data-product-id="el-01">
+                <button
+                  class="btn btn--copper"
+                  id="signature-add-btn"
+                  type="button"
+                  data-action="add-to-cart"
+                  data-product-id="el-01"
+                >
                   <span class="product-card__add-label">Add to cart</span>
                 </button>
-                <a class="btn btn--secondary" href="#products">View in catalogue</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="signature-row signature-row--reverse" data-reveal>
-            <div class="signature-row__media">
-              <img
-                src="assets/images/cl-01-overshirt-480w.webp"
-                srcset="assets/images/cl-01-overshirt-480w.webp 480w, assets/images/cl-01-overshirt-800w.webp 800w"
-                sizes="(max-width: 768px) 92vw, 45vw"
-                width="480"
-                height="600"
-                loading="lazy"
-                alt="Architectural Twill Overshirt hanging on a minimal matte black steel hanger"
-              >
-            </div>
-            <div class="signature-row__body">
-              <span class="signature-row__num tnum">02</span>
-              <span class="product-card__category">Clothing &middot; Signature</span>
-              <h3 class="signature-row__title">Architectural Twill Overshirt</h3>
-              <p class="signature-row__desc">
-                Cut in 340 gsm unbleached Japanese organic cotton cavalry twill with clean three-pocket utility geometry.
-              </p>
-              <p class="signature-row__price tnum">$210.00</p>
-              <div class="hero__cta-row">
-                <button class="product-card__add-btn" type="button" data-action="add-to-cart" data-product-id="cl-01">
-                  <span class="product-card__add-label">Add to cart</span>
+                <button
+                  class="btn btn--ghost-light"
+                  id="signature-filter-btn"
+                  type="button"
+                  data-filter-category="Electronics"
+                >
+                  Filter in Catalogue
                 </button>
-                <a class="btn btn--secondary" href="#products">View in catalogue</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="signature-row signature-row--wide" data-reveal>
-            <div class="signature-row__media">
-              <img
-                src="assets/images/ac-04-weekender-480w.webp"
-                srcset="assets/images/ac-04-weekender-480w.webp 480w, assets/images/ac-04-weekender-800w.webp 800w"
-                sizes="(max-width: 768px) 92vw, 48vw"
-                width="480"
-                height="600"
-                loading="lazy"
-                alt="Canvas and Bridle Weekender duffle bag in warm tan cotton duck with leather trim"
-              >
-            </div>
-            <div class="signature-row__body">
-              <span class="signature-row__num tnum">03</span>
-              <span class="product-card__category">Accessories &middot; Atelier</span>
-              <h3 class="signature-row__title">Canvas &amp; Bridle Weekender</h3>
-              <p class="signature-row__desc">
-                Shuttle-loomed 18 oz water-resistant cotton duck anchored by full-grain bridle straps sized for cabin transit.
-              </p>
-              <p class="signature-row__price tnum">$360.00</p>
-              <div class="hero__cta-row">
-                <button class="product-card__add-btn" type="button" data-action="add-to-cart" data-product-id="ac-04">
-                  <span class="product-card__add-label">Add to cart</span>
-                </button>
-                <a class="btn btn--secondary" href="#products">View in catalogue</a>
               </div>
             </div>
           </article>
@@ -411,71 +547,144 @@
       </div>
     </section>
 
-    <!-- 6. Catalogue (Official Product Display Section) -->
-    <section class="section" id="products" aria-labelledby="products-heading">
-      <div class="container">
-        <div class="section-header-split" data-reveal>
-          <div>
-            <span class="eyebrow">04 / Complete Index</span>
-            <h2 class="section-heading" id="products-heading">The <em>Catalogue</em></h2>
-          </div>
-          <p class="section-header-split__copy">
-            Explore all twelve demonstration pieces by discipline, inspect material specifications, or add items to your demo bag.
-          </p>
-        </div>
-
-        <div class="catalogue__toolbar">
-          <div class="filter-bar" id="catalogue-filters" role="group" aria-label="Filter products by category">
-            <button class="chip" type="button" data-filter="All" aria-pressed="true">All</button>
-            <button class="chip" type="button" data-filter="Electronics" aria-pressed="false">Electronics</button>
-            <button class="chip" type="button" data-filter="Clothing" aria-pressed="false">Clothing</button>
-            <button class="chip" type="button" data-filter="Accessories" aria-pressed="false">Accessories</button>
-          </div>
-          <p class="catalogue__count tnum" id="catalogue-count" aria-live="polite">Showing all 12 objects</p>
-        </div>
-
-        <div class="catalogue-grid" id="catalogue-grid"></div>
-      </div>
-    </section>
-
-    <!-- 7. Editorial Story (Full-Bleed Dark Inverse + Restrained Parallax) -->
-    <section class="story section--dark" id="story" aria-labelledby="story-heading">
-      <div class="story__media" aria-hidden="true">
+    <!-- Section E — Monumental Brand Campaign Pavilion (Obsidian Dark Parallax) -->
+    <section class="campaign" id="campaign" aria-labelledby="campaign-heading">
+      <div class="campaign__media" aria-hidden="true">
         <img
-          class="story__img"
-          src="assets/images/editorial-story-800w.webp"
-          srcset="assets/images/editorial-story-800w.webp 800w, assets/images/editorial-story-1440w.webp 1440w"
+          class="campaign__img"
+          src="assets/images/campaign-pavilion-1440w.webp"
+          srcset="assets/images/campaign-pavilion-800w.webp 800w, assets/images/campaign-pavilion-1440w.webp 1440w"
           sizes="100vw"
           width="1440"
           height="810"
           loading="lazy"
           alt=""
         >
-        <div class="story__scrim"></div>
+        <div class="campaign__scrim"></div>
       </div>
+
       <div class="container">
-        <div class="story__content" data-reveal>
-          <span class="eyebrow">05 / Architectural Tone</span>
-          <h2 class="story__quote" id="story-heading">Built to sit quietly in sunlit rooms.</h2>
-          <p class="story__caption">
-            Material discipline endures beyond seasonal cycles. Concrete, anodized aluminum, combed twill,
-            and vegetable-tanned leather age alongside the spaces they inhabit.
-          </p>
+        <div class="campaign__layout" data-reveal>
+          <div>
+            <span class="eyebrow">05 / Architectural Campaign</span>
+            <h2 class="campaign__headline" id="campaign-heading">
+              Built for <em>silence</em> &amp; mass.
+            </h2>
+            <p class="campaign__lead">
+              Every piece across the LINTEL archive ages gracefully in quiet interiors—unbleached organic fibers soften,
+              raw brass patinates, and vegetable-tanned bridle acquires deeper luster.
+            </p>
+          </div>
+
+          <aside class="campaign__dossier" aria-label="Interactive material dossier">
+            <span class="eyebrow">Material Dossier</span>
+            <div class="material-tabs" id="material-tabs" role="group" aria-label="Select raw material">
+              <button class="material-tab" type="button" data-material="alloy" aria-pressed="true">6061 Alloy</button>
+              <button class="material-tab" type="button" data-material="twill" aria-pressed="false">Cavalry Twill</button>
+              <button class="material-tab" type="button" data-material="bridle" aria-pressed="false">Bridle Hide</button>
+            </div>
+            <div>
+              <h3 class="material-detail__title" id="material-title">Bead-Blasted 6061 Aluminum</h3>
+              <p class="material-detail__desc" id="material-desc">
+                CNC-milled monocoque housings damp resonance without hollow plastic enclosures, paired with unlacquered knurled solid brass dials.
+              </p>
+              <div class="material-detail__metrics tnum" id="material-metrics">
+                <span>Finish: Ceramic Matte</span>
+                <span>Gauge: 3.5 mm Wall</span>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- 8. Newsletter (Clearly Marked Demo) -->
-    <section class="section section--compact section--stone" id="updates" aria-labelledby="newsletter-heading">
-      <div class="container newsletter-wrap" data-reveal>
-        <div class="newsletter__intro">
-          <span class="eyebrow">06 / Demo Dispatch</span>
-          <h2 class="section-heading" id="newsletter-heading">Journal <em>Preview</em></h2>
-          <p class="newsletter__disclaimer">
-            Frontend validation demo only. Submitting an address verifies format locally and does not subscribe anyone.
+    <!-- Section F & G — Explore by Category & Complete Catalogue (Gallery Ivory) -->
+    <section class="chapter chapter--ivory" id="products" aria-labelledby="products-heading">
+      <div class="container">
+        <div class="section-header-split" data-reveal>
+          <div>
+            <span class="eyebrow">06 / Full Archive Index</span>
+            <h2 class="section-heading" id="products-heading">The <em>Catalogue</em></h2>
+          </div>
+          <p class="section-header-split__copy">
+            Filter by category, search specifications, sort by price, inspect product engineering details, or add demonstration objects to your bag.
           </p>
         </div>
-        <form class="newsletter__form" id="newsletter-form" novalidate>
+
+        <div class="catalogue__toolbar">
+          <div class="filter-bar" id="catalogue-filters" role="group" aria-label="Filter products by category">
+            <button class="chip" type="button" data-filter="All" aria-pressed="true">All (12)</button>
+            <button class="chip" type="button" data-filter="Electronics" aria-pressed="false">Electronics (4)</button>
+            <button class="chip" type="button" data-filter="Clothing" aria-pressed="false">Clothing (4)</button>
+            <button class="chip" type="button" data-filter="Accessories" aria-pressed="false">Accessories (4)</button>
+          </div>
+
+          <div class="catalogue__controls">
+            <div class="search-box">
+              <label class="sr-only" for="catalogue-search">Search catalogue objects</label>
+              <input
+                class="search-box__input"
+                id="catalogue-search"
+                type="search"
+                placeholder="Search objects or specs..."
+                autocomplete="off"
+              >
+              <button
+                class="search-box__clear"
+                id="catalogue-search-clear"
+                type="button"
+                aria-label="Clear search query"
+                hidden
+              >&times;</button>
+            </div>
+
+            <label class="sr-only" for="catalogue-sort">Sort products</label>
+            <select class="sort-select" id="catalogue-sort" aria-label="Sort products">
+              <option value="featured">Sort: Curated Order</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A &rarr; Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalogue__meta-bar">
+          <p class="catalogue__count tnum" id="catalogue-count" aria-live="polite">Showing all 12 objects</p>
+          <button
+            class="btn btn--secondary btn--sm"
+            id="catalogue-reset-inline"
+            type="button"
+            hidden
+          >
+            Return to all products
+          </button>
+        </div>
+
+        <div class="catalogue-grid" id="catalogue-grid"></div>
+
+        <div class="catalogue-empty" id="catalogue-empty" hidden>
+          <span class="eyebrow">No Matches</span>
+          <h3 class="signature-panel__title">No objects matched your filter or query.</h3>
+          <p class="section-header-split__copy">
+            Clear your search terms or return to all twelve pieces across Electronics, Clothing, and Accessories.
+          </p>
+          <button class="btn btn--primary" id="catalogue-empty-reset" type="button">Reset all filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section H — Journal Dispatch Newsletter (Deep Forest Accent Band) -->
+    <section class="chapter chapter--compact chapter--forest" id="updates" aria-labelledby="newsletter-heading">
+      <div class="container newsletter-wrap" data-reveal>
+        <div>
+          <span class="eyebrow">07 / Demo Dispatch</span>
+          <h2 class="section-heading" id="newsletter-heading">Journal <em>Preview</em></h2>
+          <p class="newsletter__disclaimer">
+            Frontend email validation demo only. Submitting an address validates format locally and never subscribes or transmits data.
+          </p>
+        </div>
+
+        <form id="newsletter-form" novalidate>
           <label class="field__label" for="newsletter-email">Email address (demo preview)</label>
           <div class="newsletter__row">
             <input
@@ -487,7 +696,7 @@
               placeholder="name@example.com"
               aria-describedby="newsletter-error newsletter-status"
             >
-            <button class="btn btn--primary" type="submit">Preview subscribe</button>
+            <button class="btn btn--copper" type="submit">Preview subscribe</button>
           </div>
           <p class="field__error" id="newsletter-error" role="alert"></p>
           <p class="newsletter__status" id="newsletter-status" role="status"></p>
@@ -495,15 +704,33 @@
       </div>
     </section>
 
-    <!-- 9. Contact (Official Validated Client-Side Form) -->
-    <section class="section" id="contact" aria-labelledby="contact-heading">
+    <!-- Section I — Final Monumental Brand Statement (Obsidian) -->
+    <section class="chapter chapter--obsidian closing-statement" id="closing-statement" aria-labelledby="closing-heading">
+      <div class="container closing-statement__inner" data-reveal>
+        <span class="eyebrow">08 / Archive Closing Note</span>
+        <h2 class="closing-statement__display" id="closing-heading">
+          Permanence <em>in</em> Practice.
+        </h2>
+        <p class="closing-statement__copy">
+          Designed and engineered with pure HTML5, custom CSS architecture, and modular Vanilla JavaScript—uniting architectural proportion with modern frontend accessibility.
+        </p>
+        <div class="hero__cta-row">
+          <a class="btn btn--copper" href="#products">Return to Full Catalogue</a>
+          <a class="btn btn--ghost-light" href="#contact">Open Inquiry Bureau</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section J — Studio Inquiries & Contact Bureau (Gallery Ivory) -->
+    <section class="chapter chapter--ivory" id="contact" aria-labelledby="contact-heading">
       <div class="container editorial-grid contact-grid" data-reveal>
         <div class="contact__info">
-          <span class="eyebrow">07 / Correspondence</span>
-          <h2 class="section-heading" id="contact-heading">Studio <em>Inquiries</em></h2>
+          <div>
+            <span class="eyebrow">09 / Correspondence</span>
+            <h2 class="section-heading" id="contact-heading">Studio <em>Inquiries</em></h2>
+          </div>
           <p class="section-header-split__copy">
-            Have questions about object specifications or materials? Use this interactive frontend
-            demonstration form to test client-side validation and confirmation feedback.
+            Have questions regarding demonstration materials, pricing data, or interface behavior? Use this validated client-side inquiry bureau to test error handling, submission state, and clean reset.
           </p>
           <dl class="contact__meta">
             <div>
@@ -511,11 +738,11 @@
               <dd id="contact-display-email">hello@example.com</dd>
             </div>
             <div>
-              <dt class="contact__meta-label">Location</dt>
+              <dt class="contact__meta-label">Studio Location</dt>
               <dd id="contact-display-location">Address: placeholder</dd>
             </div>
             <div>
-              <dt class="contact__meta-label">Hours</dt>
+              <dt class="contact__meta-label">Archive Hours</dt>
               <dd id="contact-display-hours">Mon&ndash;Fri, 09:00&ndash;18:00 (demo schedule)</dd>
             </div>
           </dl>
@@ -531,6 +758,7 @@
                 name="name"
                 type="text"
                 autocomplete="name"
+                placeholder="Amina Rahman"
                 required
                 aria-describedby="contact-name-error"
               >
@@ -545,6 +773,7 @@
                 name="email"
                 type="email"
                 autocomplete="email"
+                placeholder="name@example.com"
                 required
                 aria-describedby="contact-email-error"
               >
@@ -552,11 +781,15 @@
             </div>
 
             <div class="field">
-              <label class="field__label" for="contact-message">Message</label>
+              <div class="field__label-row">
+                <label class="field__label" for="contact-message">Message</label>
+                <span class="field__counter tnum" id="contact-char-count">0 / 12 min chars</span>
+              </div>
               <textarea
                 class="field__textarea"
                 id="contact-message"
                 name="message"
+                placeholder="Describe the object specification or inquiry (minimum 12 characters)..."
                 required
                 aria-describedby="contact-message-error"
               ></textarea>
@@ -564,15 +797,14 @@
             </div>
 
             <button class="btn btn--primary" type="submit">Send inquiry (demo)</button>
-            <p class="contact-form__caption">Frontend demonstration. Your message is not sent or stored.</p>
+            <p class="contact-form__caption">Frontend validation showcase only. Your message is not transmitted or stored.</p>
           </form>
 
           <div class="contact-success" id="contact-success" tabindex="-1" hidden>
             <span class="eyebrow">Demo Confirmation</span>
             <h3 class="product-card__name">Thank you, <span id="contact-success-name">visitor</span>.</h3>
             <p class="section-header-split__copy">
-              Your inputs passed client-side validation. Because this is a static frontend
-              demonstration, no message was transmitted or stored.
+              Your inputs passed client-side validation. Because this is a static frontend demonstration, no message was transmitted or stored.
             </p>
             <div>
               <button class="btn btn--secondary" type="button" id="contact-reset">Send another message</button>
@@ -583,7 +815,7 @@
     </section>
   </main>
 
-  <!-- 10. Footer -->
+  <!-- Structured Architectural Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -593,7 +825,7 @@
             <span>LINTEL</span>
           </span>
           <p class="footer__tagline">
-            Objects of proportion for studio, wardrobe, and transit. Fictional storefront demonstration.
+            Architectural objects of proportion for studio, wardrobe, and transit. Fictional commercial showcase.
           </p>
         </div>
 
@@ -601,8 +833,9 @@
           <h3 class="footer__heading">Navigation</h3>
           <ul class="footer__list">
             <li><a class="footer__link" href="#home">Home</a></li>
-            <li><a class="footer__link" href="#about">About</a></li>
+            <li><a class="footer__link" href="#about">Story</a></li>
             <li><a class="footer__link" href="#collections">Collections</a></li>
+            <li><a class="footer__link" href="#new-arrivals">New Arrivals</a></li>
             <li><a class="footer__link" href="#products">Products</a></li>
             <li><a class="footer__link" href="#contact">Contact</a></li>
           </ul>
@@ -611,6 +844,7 @@
         <div>
           <h3 class="footer__heading">Categories</h3>
           <ul class="footer__list" id="footer-categories">
+            <li><a class="footer__link" href="#products" data-filter-category="All">All Objects (12)</a></li>
             <li><a class="footer__link" href="#products" data-filter-category="Electronics">Electronics</a></li>
             <li><a class="footer__link" href="#products" data-filter-category="Clothing">Clothing</a></li>
             <li><a class="footer__link" href="#products" data-filter-category="Accessories">Accessories</a></li>
@@ -635,7 +869,7 @@
     </div>
   </footer>
 
-  <!-- Slide-Over Demo Cart Drawer -->
+  <!-- Slide-Over Luxury Demo Shopping Bag Drawer -->
   <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
   <aside
     class="cart-drawer"
@@ -658,19 +892,22 @@
     <div class="cart-drawer__body">
       <div class="cart-drawer__empty" id="cart-empty">
         <p>Your demonstration bag is currently empty.</p>
-        <button class="btn btn--secondary" id="cart-browse-btn" type="button">Browse catalogue</button>
+        <button class="btn btn--copper" id="cart-browse-btn" type="button">Browse catalogue</button>
       </div>
       <ul class="cart-list" id="cart-list"></ul>
     </div>
 
     <div class="cart-drawer__foot" id="cart-foot" hidden>
       <div class="cart-drawer__row">
-        <span>Subtotal</span>
+        <span>Estimated Subtotal</span>
         <span class="cart-drawer__total tnum" id="cart-subtotal">$0.00</span>
       </div>
       <div class="cart-drawer__review-msg" id="cart-review-msg" role="status" hidden></div>
-      <button class="btn btn--primary" id="cart-review-btn" type="button">Review bag (demo)</button>
-      <p class="cart-drawer__notice">Demo cart. No orders are processed.</p>
+      <div class="cart-drawer__foot-actions">
+        <button class="btn btn--copper" id="cart-review-btn" type="button">Review bag (demo)</button>
+        <button class="btn btn--ghost-light" id="cart-clear-btn" type="button">Clear</button>
+      </div>
+      <p class="cart-drawer__notice">UI-only demonstration cart. No checkout or payment is processed.</p>
     </div>
   </aside>
 

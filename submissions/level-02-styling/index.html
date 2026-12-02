@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LINTEL — Architectural Everyday Objects</title>
-  <meta name="description" content="LINTEL — fictional editorial commerce demonstration featuring architectural electronics, natural-fiber clothing, and carry accessories.">
+  <title>LINTEL — Architectural Objects, Tailor-Made Apparel &amp; Carry</title>
+  <meta name="description" content="LINTEL — fictional editorial commerce demonstration featuring architectural electronics, structured tailoring, and bridle carry accessories.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  >
   <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="site-header" id="home">
+  <header class="site-header is-scrolled" id="site-header">
     <div class="container header-inner">
       <a class="wordmark" href="#home" aria-label="LINTEL home">
         <span class="wordmark__rule" aria-hidden="true"></span>
@@ -28,7 +28,7 @@
       <nav class="site-nav" aria-label="Primary navigation">
         <ul class="site-nav__list">
           <li><a class="site-nav__link is-active" href="#home">Home</a></li>
-          <li><a class="site-nav__link" href="#about">About</a></li>
+          <li><a class="site-nav__link" href="#about">Story</a></li>
           <li><a class="site-nav__link" href="#collections">Collections</a></li>
           <li><a class="site-nav__link" href="#products">Products</a></li>
           <li><a class="site-nav__link" href="#contact">Contact</a></li>
@@ -36,7 +36,7 @@
       </nav>
 
       <div class="header-actions">
-        <a class="bag-btn" href="#products" aria-label="Inspect catalogue">
+        <a class="bag-btn" href="#products" aria-label="Inspect styled product cards">
           <span>Catalogue</span>
         </a>
       </div>
@@ -44,289 +44,193 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container editorial-grid hero__grid">
-        <div class="hero__copy">
-          <span class="eyebrow">Edition 01 &mdash; Demo Storefront</span>
-          <h1 class="hero__title">Objects of <em>quiet</em> permanence.</h1>
-          <p class="hero__statement">
-            An architectural study in everyday electronics, structured natural-fiber clothing, and
-            solid carry accessories. Curated as sample editorial work for LINTEL.
-          </p>
-          <div class="hero__cta-row">
-            <a class="btn btn--primary" href="#products">Shop the collection</a>
-            <a class="btn btn--secondary" href="#about">Discover</a>
-          </div>
-          <dl class="hero__specs">
-            <div>
-              <dt class="hero__spec-label">Categories</dt>
-              <dd class="hero__spec-val">Electronics &middot; Clothing &middot; Carry</dd>
-            </div>
-            <div>
-              <dt class="hero__spec-label">Materials</dt>
-              <dd class="hero__spec-val">6061 Alloy &middot; Twill &middot; Bridle</dd>
-            </div>
-            <div>
-              <dt class="hero__spec-label">Status</dt>
-              <dd class="hero__spec-val">Frontend Visual Study</dd>
-            </div>
-          </dl>
-        </div>
+    <section class="chapter--obsidian hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__backdrop" aria-hidden="true">
+        <img
+          class="hero__backdrop-img"
+          src="assets/images/hero-campaign-1440w.webp"
+          srcset="assets/images/hero-campaign-800w.webp 800w, assets/images/hero-campaign-1440w.webp 1440w"
+          sizes="100vw"
+          width="1440"
+          height="810"
+          alt=""
+        >
+        <div class="hero__vignette"></div>
+      </div>
 
-        <div class="hero__visual">
-          <div class="hero__stage">
-            <div class="hero__frame">
-              <img
-                class="hero__img"
-                src="assets/images/hero-lintel-640w.webp"
-                srcset="assets/images/hero-lintel-640w.webp 640w, assets/images/hero-lintel-1080w.webp 1080w"
-                sizes="(max-width: 768px) 92vw, 42vw"
-                width="640"
-                height="800"
-                fetchpriority="high"
-                alt="Minimalist aluminum desk speaker, folded unbleached cotton overshirt, and chestnut leather folio arranged on stepped travertine stone blocks"
-              >
-              <div class="hero__curtain" aria-hidden="true"></div>
+      <div class="container hero__main">
+        <div class="editorial-grid hero__grid">
+          <div class="hero__copy">
+            <div class="hero__kicker-row">
+              <span class="eyebrow">Level 2 &mdash; Editorial Styling Progression</span>
             </div>
-            <div class="hero__plaque">
-              <span class="hero__plaque-kicker">Featured Vignette</span>
-              <span class="hero__plaque-title">Monolith &amp; Material Study</span>
+            <h1 class="hero__title" id="hero-title">Objects of <em>quiet</em> permanence.</h1>
+            <p class="hero__statement">
+              Sculpted anodized acoustics, dry-waxed Japanese tailoring, and bridle leather carry framed within our custom tonal system and card typography.
+            </p>
+            <div class="hero__cta-row">
+              <a class="btn btn--copper" href="#products">Inspect Products</a>
+            </div>
+          </div>
+
+          <div class="hero__visual">
+            <div class="hero__stage">
+              <div class="hero__frame">
+                <img
+                  class="hero__img"
+                  src="assets/images/col-electronics-dark-480w.webp"
+                  width="480"
+                  height="600"
+                  alt="Monolith Desk Speaker 01 on dark soapstone with brass top dial"
+                >
+              </div>
+              <div class="hero__plaque">
+                <span class="hero__plaque-kicker">Visual System</span>
+                <span class="hero__plaque-title">Obsidian, Forest &amp; Ivory Tokens</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Brand Introduction -->
-    <section class="section section--stone" id="about" aria-labelledby="about-heading">
-      <div class="container editorial-grid">
-        <div class="intro__aside">
-          <span class="eyebrow">01 / Sample Narrative</span>
-          <p class="intro__note">Clearly marked demonstration editorial copy for the fictional LINTEL brand.</p>
-        </div>
-        <div class="intro__body">
-          <h2 class="intro__manifesto" id="about-heading">
-            Proportion outlasts ornament. Every surface carries deliberate mass, calm grain, and legible utility.
+    <section class="chapter chapter--ivory" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-manifesto-wrap">
+          <span class="eyebrow">01 / Design Tokens &amp; Typography</span>
+          <h2 class="about-manifesto" id="about-heading">
+            Proportion outlasts ornament. Every surface carries deliberate mass and <em>calm grain</em>.
           </h2>
-          <p class="intro__copy">
-            LINTEL brings together a curated study of daily objects defined by honest materials and
-            quiet geometry. Warm ivory surfaces, unhurried proportions, and tactile finishes frame
-            each piece without noise&mdash;letting contour, weight, and surface grain speak first.
-          </p>
         </div>
-        <figure class="intro__media">
-          <img
-            src="assets/images/brand-intro-480w.webp"
-            srcset="assets/images/brand-intro-480w.webp 480w, assets/images/brand-intro-840w.webp 840w"
-            sizes="(max-width: 768px) 92vw, 30vw"
-            width="480"
-            height="640"
-            loading="lazy"
-            alt="Unbleached cotton twill textile, turned solid brass cylinder, and brushed aluminum block resting in warm sunlight on travertine"
-          >
-        </figure>
+
+        <div class="editorial-grid about-columns">
+          <div class="about-story-col">
+            <p class="about-copy">
+              Level 2 establishes the custom CSS design system: fluid typographic scale pairing editorial serif displays with tabular UI sans, crisp 4:5 image framing, and high-contrast color chapters.
+            </p>
+          </div>
+          <figure class="about-collage">
+            <div class="about-collage__primary">
+              <img src="assets/images/brand-intro-480w.webp" width="480" height="600" alt="Materials vignette on limestone">
+            </div>
+            <div class="about-collage__inset">
+              <img src="assets/images/materials-macro-480w.webp" width="480" height="600" alt="Close-up merino, twill, brass, and leather macro">
+            </div>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- Collections -->
-    <section class="section" id="collections" aria-labelledby="collections-heading">
+    <section class="chapter chapter--forest" id="collections" aria-labelledby="collections-heading">
       <div class="container">
         <div class="section-header-split">
           <div>
             <span class="eyebrow">02 / Disciplines</span>
-            <h2 class="section-heading" id="collections-heading">Curated <em>Collections</em></h2>
+            <h2 class="section-heading" id="collections-heading">Three <em>Disciplines</em></h2>
           </div>
-          <p class="section-header-split__copy">
-            Three complementary categories styled around architectural tone and durable construction.
-          </p>
+          <p class="section-header-split__copy">Asymmetric campaign mosaic uniting electronics, clothing, and carry.</p>
         </div>
 
         <div class="collections-mosaic">
           <a class="collection-tile collection-tile--electronics" href="#products">
-            <img
-              class="collection-tile__img"
-              src="assets/images/col-electronics-480w.webp"
-              srcset="assets/images/col-electronics-480w.webp 480w, assets/images/col-electronics-800w.webp 800w"
-              sizes="(max-width: 768px) 92vw, 45vw"
-              width="480"
-              height="600"
-              loading="lazy"
-              alt="Minimalist matte charcoal circular desk lamp beside an open book on a warm timber surface"
-            >
+            <img class="collection-tile__img" src="assets/images/col-electronics-dark-480w.webp" width="480" height="600" alt="Dark aluminum desk speaker">
+            <span class="collection-tile__num tnum" aria-hidden="true">01</span>
             <div class="collection-tile__scrim">
               <div>
                 <span class="collection-tile__kicker">01 &middot; Studio Instruments</span>
                 <h3 class="collection-tile__title">Electronics</h3>
               </div>
-              <span class="collection-tile__cta">Explore</span>
             </div>
           </a>
-
           <a class="collection-tile collection-tile--clothing" href="#products">
-            <img
-              class="collection-tile__img"
-              src="assets/images/col-clothing-480w.webp"
-              srcset="assets/images/col-clothing-480w.webp 480w, assets/images/col-clothing-800w.webp 800w"
-              sizes="(max-width: 768px) 92vw, 45vw"
-              width="480"
-              height="600"
-              loading="lazy"
-              alt="Neutral cream outerwear hanging on an architectural steel rail against fluted plaster with a stone sphere"
-            >
+            <img class="collection-tile__img" src="assets/images/col-clothing-dark-480w.webp" width="480" height="600" alt="Structured coat and oatmeal overshirt">
+            <span class="collection-tile__num tnum" aria-hidden="true">02</span>
             <div class="collection-tile__scrim">
               <div>
                 <span class="collection-tile__kicker">02 &middot; Architectural Wardrobe</span>
                 <h3 class="collection-tile__title">Clothing</h3>
               </div>
-              <span class="collection-tile__cta">Explore</span>
             </div>
           </a>
-
           <a class="collection-tile collection-tile--accessories" href="#products">
-            <img
-              class="collection-tile__img"
-              src="assets/images/col-accessories-600w.webp"
-              srcset="assets/images/col-accessories-600w.webp 600w, assets/images/col-accessories-1000w.webp 1000w"
-              sizes="(max-width: 768px) 92vw, 45vw"
-              width="600"
-              height="375"
-              loading="lazy"
-              alt="Terracotta leather folio and tortoiseshell eyewear arranged beside an aluminum laptop"
-            >
+            <img class="collection-tile__img" src="assets/images/col-accessories-dark-600w.webp" width="600" height="375" alt="Bridle folio, eyewear, and weekender">
+            <span class="collection-tile__num tnum" aria-hidden="true">03</span>
             <div class="collection-tile__scrim">
               <div>
                 <span class="collection-tile__kicker">03 &middot; Daily Carry</span>
                 <h3 class="collection-tile__title">Accessories</h3>
               </div>
-              <span class="collection-tile__cta">Explore</span>
             </div>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Product Display Section (Level 2 Static Styled Cards) -->
-    <section class="section section--stone" id="products" aria-labelledby="products-heading">
+    <section class="chapter chapter--ivory" id="products" aria-labelledby="products-heading">
       <div class="container">
         <div class="section-header-split">
           <div>
-            <span class="eyebrow">03 / Styled Preview</span>
-            <h2 class="section-heading" id="products-heading">Selected <em>Objects</em></h2>
+            <span class="eyebrow">03 / Styled Product Architecture</span>
+            <h2 class="section-heading" id="products-heading">Featured <em>Selection</em></h2>
           </div>
           <p class="section-header-split__copy">
-            Level 2 visual layout demonstrating hairline borders, spacing, typography, and 4:5 image ratios.
+            Consistent 4:5 image ratios, fine ink rules, and balanced typographic spacing across representative category cards.
           </p>
         </div>
 
         <div class="catalogue-grid">
           <article class="product-card">
             <div class="product-card__media">
-              <img
-                class="product-card__img"
-                src="assets/images/el-01-speaker-480w.webp"
-                srcset="assets/images/el-01-speaker-480w.webp 480w, assets/images/el-01-speaker-800w.webp 800w"
-                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 44vw, 29vw"
-                width="480"
-                height="600"
-                loading="lazy"
-                alt="Monolith Desk Speaker 01 in bead-blasted aluminum with wool-felt acoustic grille"
-              >
+              <img class="product-card__img" src="assets/images/el-01-speaker-480w.webp" width="480" height="600" alt="Monolith Desk Speaker 01">
+              <span class="product-card__badge">Signature</span>
+              <span class="product-card__num tnum">01</span>
             </div>
             <div class="product-card__meta">
-              <span class="product-card__category">Sample Piece</span>
+              <span class="product-card__category">Electronics</span>
               <span class="product-card__price tnum">$340.00</span>
             </div>
             <h3 class="product-card__name">Monolith Desk Speaker 01</h3>
+            <p class="product-card__short">Bead-blasted aluminum wireless speaker with wool-felt acoustic grille and solid brass dial.</p>
           </article>
 
           <article class="product-card">
             <div class="product-card__media">
-              <img
-                class="product-card__img"
-                src="assets/images/cl-01-overshirt-480w.webp"
-                srcset="assets/images/cl-01-overshirt-480w.webp 480w, assets/images/cl-01-overshirt-800w.webp 800w"
-                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 44vw, 29vw"
-                width="480"
-                height="600"
-                loading="lazy"
-                alt="Architectural Twill Overshirt in heavyweight unbleached organic cotton on black steel hanger"
-              >
+              <img class="product-card__img" src="assets/images/cl-01-overshirt-480w.webp" width="480" height="600" alt="Architectural Twill Overshirt">
+              <span class="product-card__badge">Signature</span>
+              <span class="product-card__num tnum">05</span>
             </div>
             <div class="product-card__meta">
-              <span class="product-card__category">Sample Piece</span>
+              <span class="product-card__category">Clothing</span>
               <span class="product-card__price tnum">$210.00</span>
             </div>
             <h3 class="product-card__name">Architectural Twill Overshirt</h3>
+            <p class="product-card__short">Box-cut three-pocket overshirt woven in heavyweight unbleached organic cotton twill.</p>
           </article>
 
           <article class="product-card">
             <div class="product-card__media">
-              <img
-                class="product-card__img"
-                src="assets/images/ac-03-satchel-480w.webp"
-                srcset="assets/images/ac-03-satchel-480w.webp 480w, assets/images/ac-03-satchel-800w.webp 800w"
-                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 44vw, 29vw"
-                width="480"
-                height="600"
-                loading="lazy"
-                alt="Pebbled Grain Studio Satchel in warm grey-taupe leather with steel buckle hardware"
-              >
+              <img class="product-card__img" src="assets/images/ac-01-folio-480w.webp" width="480" height="600" alt="Saddle-Wrap Leather Field Folio">
+              <span class="product-card__badge">Signature</span>
+              <span class="product-card__num tnum">09</span>
             </div>
             <div class="product-card__meta">
-              <span class="product-card__category">Sample Piece</span>
-              <span class="product-card__price tnum">$285.00</span>
+              <span class="product-card__category">Accessories</span>
+              <span class="product-card__price tnum">$165.00</span>
             </div>
-            <h3 class="product-card__name">Pebbled Grain Studio Satchel</h3>
+            <h3 class="product-card__name">Saddle-Wrap Leather Field Folio</h3>
+            <p class="product-card__short">Vegetable-tanned chestnut leather wrap folio paired with an unbleached rag insert.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Editorial Story (Dark Contrast Rhythm) -->
-    <section class="story section--dark" id="story" aria-labelledby="story-heading">
-      <div class="story__media" aria-hidden="true">
-        <img
-          class="story__img"
-          src="assets/images/editorial-story-800w.webp"
-          srcset="assets/images/editorial-story-800w.webp 800w, assets/images/editorial-story-1440w.webp 1440w"
-          sizes="100vw"
-          width="1440"
-          height="810"
-          loading="lazy"
-          alt=""
-        >
-        <div class="story__scrim"></div>
-      </div>
+    <section class="chapter chapter--stone" id="contact" aria-labelledby="contact-heading">
       <div class="container">
-        <div class="story__content">
-          <span class="eyebrow">04 / Architectural Tone</span>
-          <h2 class="story__quote" id="story-heading">Built to sit quietly in sunlit rooms.</h2>
-          <p class="story__caption">
-            Dark architectural surfaces provide cadence between warm limestone bands while highlighting
-            raw structural materials.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Placeholder (Level 2 Static Section) -->
-    <section class="section" id="contact" aria-labelledby="contact-heading">
-      <div class="container editorial-grid contact-grid">
-        <div class="contact__info">
-          <span class="eyebrow">05 / Correspondence</span>
-          <h2 class="section-heading" id="contact-heading">Studio <em>Inquiries</em></h2>
-          <p class="section-header-split__copy">
-            Placeholder correspondence details configured for the LINTEL frontend demonstration.
-          </p>
-        </div>
-        <div class="contact__panel">
-          <p class="footer__meta-text" style="color: var(--color-ink-muted);">
-            Email (placeholder): <strong>hello@example.com</strong><br>
-            Location: <strong>Address: placeholder</strong><br>
-            Hours: <strong>Mon&ndash;Fri, 09:00&ndash;18:00 (demo schedule)</strong>
-          </p>
-        </div>
+        <span class="eyebrow">04 / Inquiries (Placeholder)</span>
+        <h2 class="section-heading" id="contact-heading">Studio <em>Details</em></h2>
+        <p class="section-header-split__copy" style="margin-top: 1rem;">
+          Demo email: hello@example.com &middot; Address: placeholder &middot; Full interactive validation arrives at Level 4.
+        </p>
       </div>
     </section>
   </main>
@@ -339,21 +243,20 @@
             <span class="wordmark__rule" aria-hidden="true"></span>
             <span>LINTEL</span>
           </span>
-          <p class="footer__tagline">
-            Objects of proportion for studio, wardrobe, and transit. Fictional storefront demonstration.
-          </p>
+          <p class="footer__tagline">Architectural objects of proportion for studio, wardrobe, and transit.</p>
         </div>
         <div>
           <h3 class="footer__heading">Navigation</h3>
           <ul class="footer__list">
             <li><a class="footer__link" href="#home">Home</a></li>
-            <li><a class="footer__link" href="#about">About</a></li>
+            <li><a class="footer__link" href="#about">Story</a></li>
+            <li><a class="footer__link" href="#collections">Collections</a></li>
             <li><a class="footer__link" href="#products">Products</a></li>
             <li><a class="footer__link" href="#contact">Contact</a></li>
           </ul>
         </div>
         <div>
-          <h3 class="footer__heading">Categories</h3>
+          <h3 class="footer__heading">Disciplines</h3>
           <ul class="footer__list">
             <li><a class="footer__link" href="#products">Electronics</a></li>
             <li><a class="footer__link" href="#products">Clothing</a></li>
@@ -361,12 +264,8 @@
           </ul>
         </div>
         <div>
-          <h3 class="footer__heading">Store Details (Placeholder)</h3>
-          <p class="footer__meta-text">
-            hello@example.com<br>
-            Address: placeholder<br>
-            Demo store &mdash; no orders processed
-          </p>
+          <h3 class="footer__heading">Store Information (Placeholder)</h3>
+          <p class="footer__meta-text">hello@example.com<br>Address: placeholder<br>Demo store &mdash; no orders processed</p>
         </div>
       </div>
       <div class="footer-bottom">

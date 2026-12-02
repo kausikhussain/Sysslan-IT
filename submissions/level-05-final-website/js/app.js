@@ -1,5 +1,6 @@
 import { PRODUCTS } from "./data/products.js";
 import {
+  renderArrivalsRail,
   renderCatalogue,
   toggleProductDetails,
   triggerAddButtonFeedback
@@ -7,10 +8,14 @@ import {
 import * as cart from "./cart.js";
 import { initContactForm } from "./contact.js";
 import {
+  initArrivalsRail,
+  initCampaignMaterials,
   initCartDrawer,
   initDemoNewsletter,
+  initHeroSwitcher,
   initMotion,
   initNavigation,
+  initSignatureTabs,
   initStoreConfigBinding
 } from "./ui.js";
 
@@ -19,30 +24,45 @@ import {
  */
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("catalogue-grid");
+  const emptyStateEl = document.getElementById("catalogue-empty");
+  const emptyResetBtn = document.getElementById("catalogue-empty-reset");
+  const inlineResetBtn = document.getElementById("catalogue-reset-inline");
   const resultCountEl = document.getElementById("catalogue-count");
   const filterBar = document.getElementById("catalogue-filters");
+  const searchInput = document.getElementById("catalogue-search");
+  const searchClearBtn = document.getElementById("catalogue-search-clear");
+  const sortSelect = document.getElementById("catalogue-sort");
   const collectionsGrid = document.getElementById("collections-mosaic");
-  const signaturesContainer = document.getElementById("signatures-list");
+  const arrivalsRail = document.getElementById("arrivals-rail");
+  const signatureAddBtn = document.getElementById("signature-add-btn");
   const cartCountEl = document.getElementById("cart-count");
 
-  let activeCategory = "All";
+  const state = {
+    category: "All",
+    search: "",
+    sort: "featured"
+  };
+
   let previousCartCount = null;
 
-  function applyCategoryFilter(category, { scroll = false } = {}) {
-    activeCategory = category;
-    const shown = renderCatalogue(grid, PRODUCTS, activeCategory);
+  function syncCatalogue({ scroll = false } = {}) {
+    const shown = renderCatalogue(grid, PRODUCTS, state);
+    const hasFilterOrSearch = state.category !== "All" || state.search.trim() !== "" || state.sort !== "featured";
+
+    if (emptyStateEl) emptyStateEl.hidden = shown.length > 0;
+    if (grid) grid.hidden = shown.length === 0;
+    if (inlineResetBtn) inlineResetBtn.hidden = !hasFilterOrSearch;
+    if (searchClearBtn) searchClearBtn.hidden = state.search.length === 0;
 
     if (resultCountEl) {
-      resultCountEl.textContent =
-        activeCategory === "All"
-          ? `Showing all ${shown.length} objects`
-          : `Showing ${shown.length} objects in ${activeCategory}`;
+      const catLabel = state.category === "All" ? "across all disciplines" : `in ${state.category}`;
+      const queryNote = state.search.trim() ? ` matching "${state.search.trim()}"` : "";
+      resultCountEl.textContent = `Showing ${shown.length} object${shown.length === 1 ? "" : "s"} ${catLabel}${queryNote}`;
     }
 
     if (filterBar) {
       filterBar.querySelectorAll("[data-filter]").forEach((chip) => {
-        const isCurrent = chip.dataset.filter === activeCategory;
-        chip.setAttribute("aria-pressed", String(isCurrent));
+        chip.setAttribute("aria-pressed", String(chip.dataset.filter === state.category));
       });
     }
 
@@ -51,27 +71,76 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Initial Catalogue Render
-  applyCategoryFilter("All");
-
-  // Category Filter Chips
-  if (filterBar) {
-    filterBar.addEventListener("click", (event) => {
-      const chip = event.target.closest("[data-filter]");
-      if (!chip) return;
-      applyCategoryFilter(chip.dataset.filter || "All");
-    });
+  function resetAllFilters() {
+    state.category = "All";
+    state.search = "";
+    state.sort = "featured";
+    if (searchInput) searchInput.value = "";
+    if (sortSelect) sortSelect.value = "featured";
+    syncCatalogue();
   }
 
-  // Editorial Collection Tiles Navigate & Filter Catalogue
-  if (collectionsGrid) {
-    collectionsGrid.addEventListener("click", (event) => {
-      const tile = event.target.closest("[data-filter-category]");
-      if (!tile) return;
-      event.preventDefault();
-      applyCategoryFilter(tile.dataset.filterCategory || "All", { scroll: true });
-    });
+  function applyCategoryFilter(category, { scroll = false } = {}) {
+    state.category = category || "All";
+    syncCatalogue({ scroll });
   }
+
+  // Initial Renders
+  renderArrivalsRail(arrivalsRail, PRODUCTS);
+  syncCatalogue();
+
+  // Filter Chips, Search, Sort & Reset Actions
+  filterBar?.addEventListener("click", (event) => {
+    const chip = event.target.closest("[data-filter]");
+    if (!chip) return;
+    applyCategoryFilter(chip.dataset.filter || "All");
+  });
+
+  searchInput?.addEventListener("input", () => {
+    state.search = searchInput.value;
+    syncCatalogue();
+  });
+
+  searchClearBtn?.addEventListener("click", () => {
+    state.search = "";
+    if (searchInput) {
+      searchInput.value = "";
+      searchInput.focus();
+    }
+    syncCatalogue();
+  });
+
+  sortSelect?.addEventListener("change", () => {
+    state.sort = sortSelect.value || "featured";
+    syncCatalogue();
+  });
+
+  inlineResetBtn?.addEventListener("click", resetAllFilters);
+  emptyResetBtn?.addEventListener("click", resetAllFilters);
+
+  // Editorial Collection Campaign Triptych
+  collectionsGrid?.addEventListener("click", (event) => {
+    const tile = event.target.closest("[data-filter-category]");
+    if (!tile) return;
+    applyCategoryFilter(tile.dataset.filterCategory || "All", { scroll: true });
+  });
+
+  // New Arrivals Horizontal Runway Delegated Add & Explore
+  arrivalsRail?.addEventListener("click", (event) => {
+    const addBtn = event.target.closest("[data-action='add-to-cart']");
+    if (addBtn) {
+      const productId = addBtn.dataset.productId;
+      if (productId) {
+        cart.addItem(productId);
+        triggerAddButtonFeedback(addBtn);
+      }
+      return;
+    }
+    const exploreBtn = event.target.closest("[data-filter-category]");
+    if (exploreBtn) {
+      applyCategoryFilter(exploreBtn.dataset.filterCategory || "All", { scroll: true });
+    }
+  });
 
   // Footer Category Links Filter Catalogue
   document.getElementById("footer-categories")?.addEventListener("click", (event) => {
@@ -82,59 +151,56 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Catalogue Delegated Actions (Add to Cart & View/Hide Details)
-  if (grid) {
-    grid.addEventListener("click", (event) => {
-      const addBtn = event.target.closest("[data-action='add-to-cart']");
-      if (addBtn) {
-        const productId = addBtn.dataset.productId;
-        if (productId) {
-          cart.addItem(productId);
-          triggerAddButtonFeedback(addBtn);
-        }
-        return;
-      }
-
-      const detailsBtn = event.target.closest("[data-action='toggle-details']");
-      if (detailsBtn) {
-        toggleProductDetails(detailsBtn);
-      }
-    });
-  }
-
-  // Signature Showcase Quick Add-to-Cart
-  if (signaturesContainer) {
-    signaturesContainer.addEventListener("click", (event) => {
-      const addBtn = event.target.closest("[data-action='add-to-cart']");
-      if (!addBtn) return;
+  grid?.addEventListener("click", (event) => {
+    const addBtn = event.target.closest("[data-action='add-to-cart']");
+    if (addBtn) {
       const productId = addBtn.dataset.productId;
       if (productId) {
         cart.addItem(productId);
         triggerAddButtonFeedback(addBtn);
       }
-    });
-  }
+      return;
+    }
+
+    const detailsBtn = event.target.closest("[data-action='toggle-details']");
+    if (detailsBtn) {
+      toggleProductDetails(detailsBtn);
+    }
+  });
+
+  // Signature Collector's Stage Quick Add-to-Cart
+  signatureAddBtn?.addEventListener("click", () => {
+    const productId = signatureAddBtn.dataset.productId;
+    if (productId) {
+      cart.addItem(productId);
+      triggerAddButtonFeedback(signatureAddBtn);
+    }
+  });
 
   // Cart Drawer + Live Header Badge
   const drawerCtrl = initCartDrawer({ cart });
 
-  cart.subscribeCart((state) => {
+  cart.subscribeCart((stateSnapshot) => {
     if (cartCountEl) {
-      cartCountEl.textContent = String(state.count);
-      if (previousCartCount !== null && state.count !== previousCartCount) {
+      cartCountEl.textContent = String(stateSnapshot.count);
+      if (previousCartCount !== null && stateSnapshot.count !== previousCartCount) {
         cartCountEl.classList.remove("is-bumped");
         void cartCountEl.offsetWidth;
         cartCountEl.classList.add("is-bumped");
         window.setTimeout(() => cartCountEl.classList.remove("is-bumped"), 280);
       }
-      previousCartCount = state.count;
+      previousCartCount = stateSnapshot.count;
     }
-    if (drawerCtrl) {
-      drawerCtrl.renderDrawer(state);
-    }
+    drawerCtrl?.renderDrawer(stateSnapshot);
   });
 
+  // Interactive Stage & Page Initializers
   initStoreConfigBinding();
   initNavigation();
+  initHeroSwitcher();
+  initArrivalsRail();
+  initSignatureTabs({ products: PRODUCTS, onFilterCategory: applyCategoryFilter });
+  initCampaignMaterials();
   initContactForm();
   initDemoNewsletter();
   initMotion();

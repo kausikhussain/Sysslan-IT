@@ -1,11 +1,71 @@
 import { STORE_CONFIG, formatMoney } from "./config.js";
 
 const FOCUSABLE_SELECTOR =
-  'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-/**
- * Returns visible focusable elements inside a container for keyboard trapping.
- */
+const HERO_PLATES = [
+  {
+    src: "assets/images/col-electronics-dark-480w.webp",
+    srcset: "assets/images/col-electronics-dark-480w.webp 480w, assets/images/col-electronics-dark-800w.webp 800w",
+    alt: "Monolith Desk Speaker 01 milled dark aluminum prism with knurled solid brass top dial on black soapstone",
+    kicker: "Plate 01 · Electronics",
+    title: "Monolith Brass & Basalt Study"
+  },
+  {
+    src: "assets/images/col-clothing-dark-480w.webp",
+    srcset: "assets/images/col-clothing-dark-480w.webp 480w, assets/images/col-clothing-dark-800w.webp 800w",
+    alt: "Dry-waxed olive trench coat layered over unbleached Japanese cavalry twill overshirt against dark textured plaster",
+    kicker: "Plate 02 · Clothing",
+    title: "Cavalry Twill & Dry Wax"
+  },
+  {
+    src: "assets/images/hero-lintel-640w.webp",
+    srcset: "assets/images/hero-lintel-640w.webp 640w, assets/images/hero-lintel-760w.webp 760w, assets/images/hero-lintel-1080w.webp 1080w",
+    alt: "Aluminum desk speaker, folded unbleached cotton overshirt, and chestnut bridle folio on travertine plinths",
+    kicker: "Plate 03 · Material Trio",
+    title: "Travertine Editions Ensemble"
+  }
+];
+
+const MATERIAL_STUDIES = {
+  alloy: {
+    title: "Bead-Blasted 6061 Aluminum",
+    desc: "CNC-milled monocoque housings damp resonance without hollow plastic enclosures, paired with unlacquered knurled solid brass dials.",
+    metrics: ["Finish: Ceramic Matte", "Gauge: 3.5 mm Wall"]
+  },
+  twill: {
+    title: "340 gsm Japanese Cavalry Twill",
+    desc: "Steep-twill unbleached organic cotton engineered for structural drape, triple-stitched seams, and zero synthetic filler.",
+    metrics: ["Weight: 340 gsm", "Wash: Unbleached Raw"]
+  },
+  bridle: {
+    title: "Vegetable-Tanned Bridle & 18 oz Duck",
+    desc: "Pit-tanned full-grain hides hand-burnished with beeswax and joined by solid brass hardware across 38 L travel volumes.",
+    metrics: ["Hardware: Unlacquered Brass", "Loom: 18 oz Cotton Duck"]
+  }
+};
+
+const SIGNATURE_SPECS = {
+  "el-01": [
+    { label: "Enclosure", value: "6061 Anodized Alloy" },
+    { label: "Output", value: "30W Class-D Driver" },
+    { label: "Control", value: "Weighted Brass Dial" },
+    { label: "Footprint", value: "184 x 112 x 98 mm" }
+  ],
+  "cl-01": [
+    { label: "Textile", value: "340 gsm Cavalry Twill" },
+    { label: "Closure", value: "Matte Corozo Nut" },
+    { label: "Storage", value: "3 Utility + Field Pocket" },
+    { label: "Construction", value: "Felled Interior Seams" }
+  ],
+  "ac-04": [
+    { label: "Body Cloth", value: "18 oz Cotton Duck" },
+    { label: "Straps", value: "Full-Grain Bridle Hide" },
+    { label: "Capacity", value: "38 L Cabin Compliant" },
+    { label: "Hardware", value: "Solid Sand-Cast Brass" }
+  ]
+};
+
 function getFocusableElements(container) {
   return Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
     (el) => !el.closest("[hidden], [inert]") && el.getClientRects().length > 0
@@ -21,9 +81,6 @@ function setPageInert(isInert) {
   if (footer) footer.inert = isInert;
 }
 
-/**
- * Sets up a clean focus trap, Escape close, scroll lock, and return focus handler.
- */
 function createModalController({ panel, backdrop, onOpen, onClose }) {
   let returnFocusEl = null;
 
@@ -132,24 +189,32 @@ export function initStoreConfigBinding() {
 }
 
 /**
- * Initializes scroll-aware header, active section highlight, and mobile menu drawer.
+ * Initializes scroll-aware header, top scroll progress hairline, active chapter tracking, and mobile drawer.
  */
 export function initNavigation() {
   const header = document.getElementById("site-header");
+  const progressBar = document.getElementById("scroll-progress");
   const menuToggle = document.getElementById("menu-toggle");
   const mobileMenu = document.getElementById("mobile-menu");
   const menuClose = document.getElementById("menu-close");
   const navLinks = Array.from(document.querySelectorAll(".site-nav__link"));
-  const sections = ["home", "about", "collections", "products", "contact"]
+  const sections = ["home", "about", "collections", "new-arrivals", "products", "contact"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
-  function updateScrolled() {
-    if (!header) return;
-    header.classList.toggle("is-scrolled", window.scrollY > 36);
+  function updateScrollState() {
+    if (header) {
+      header.classList.toggle("is-scrolled", window.scrollY > 40);
+    }
+    if (progressBar) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      progressBar.style.setProperty("--scroll-progress", ratio.toFixed(4));
+    }
   }
-  window.addEventListener("scroll", updateScrolled, { passive: true });
-  window.requestAnimationFrame(updateScrolled);
+
+  window.addEventListener("scroll", updateScrollState, { passive: true });
+  window.requestAnimationFrame(updateScrollState);
 
   if ("IntersectionObserver" in window && sections.length && navLinks.length) {
     const observer = new IntersectionObserver(
@@ -191,14 +256,188 @@ export function initNavigation() {
 }
 
 /**
- * Initializes Signature Moment pointer tilt on Hero + Featured card (desktop fine pointer only)
- * and restrained parallax on the dark Editorial Story section.
+ * Interactive 3-Plate Campaign Switcher inside Hero Stage.
+ */
+export function initHeroSwitcher() {
+  const switcher = document.getElementById("hero-plate-switcher");
+  const img = document.getElementById("hero-plate-img");
+  const kicker = document.getElementById("hero-plate-kicker");
+  const title = document.getElementById("hero-plate-title");
+  if (!switcher || !img || !kicker || !title) return;
+
+  const buttons = Array.from(switcher.querySelectorAll("[data-plate]"));
+
+  switcher.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-plate]");
+    if (!btn) return;
+    const idx = Number(btn.dataset.plate);
+    const plate = HERO_PLATES[idx];
+    if (!plate) return;
+
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    img.classList.add("is-switching");
+    window.setTimeout(() => {
+      img.src = plate.src;
+      img.srcset = plate.srcset;
+      img.alt = plate.alt;
+      kicker.textContent = plate.kicker;
+      title.textContent = plate.title;
+      img.classList.remove("is-switching");
+    }, 150);
+  });
+}
+
+/**
+ * Interactive New Arrivals Rail Prev / Next Stepper Buttons.
+ */
+export function initArrivalsRail() {
+  const rail = document.getElementById("arrivals-rail");
+  const prevBtn = document.getElementById("arrivals-prev");
+  const nextBtn = document.getElementById("arrivals-next");
+  if (!rail) return;
+
+  const stepAmount = () => Math.max(280, Math.round(rail.clientWidth * 0.65));
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      rail.scrollBy({ left: -stepAmount(), behavior: "smooth" });
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      rail.scrollBy({ left: stepAmount(), behavior: "smooth" });
+    });
+  }
+}
+
+/**
+ * Accessible Interactive Burgundy Signature Collector's Stage (Section D).
+ */
+export function initSignatureTabs({ products, onFilterCategory }) {
+  const tablist = document.getElementById("signature-tabs");
+  const panel = document.getElementById("signature-panel");
+  const imgEl = document.getElementById("signature-img");
+  const numEl = document.getElementById("signature-num");
+  const kickerEl = document.getElementById("signature-kicker");
+  const titleEl = document.getElementById("signature-title");
+  const descEl = document.getElementById("signature-desc");
+  const specsEl = document.getElementById("signature-specs");
+  const priceEl = document.getElementById("signature-price");
+  const addBtn = document.getElementById("signature-add-btn");
+  const filterBtn = document.getElementById("signature-filter-btn");
+
+  if (!tablist || !panel || !imgEl || !titleEl) return;
+
+  const signatureIds = ["el-01", "cl-01", "ac-04"];
+  const signatureProducts = signatureIds
+    .map((id) => products.find((p) => p.id === id))
+    .filter(Boolean);
+  const tabs = Array.from(tablist.querySelectorAll("[role='tab']"));
+
+  function activateIndex(index, { focusTab = false } = {}) {
+    const product = signatureProducts[index];
+    const activeTab = tabs[index];
+    if (!product || !activeTab) return;
+
+    tabs.forEach((tab, idx) => {
+      const isSelected = idx === index;
+      tab.setAttribute("aria-selected", String(isSelected));
+      tab.setAttribute("tabindex", isSelected ? "0" : "-1");
+    });
+
+    panel.setAttribute("aria-labelledby", activeTab.id);
+    if (focusTab) activeTab.focus();
+
+    imgEl.src = `${product.image}-800w.webp`;
+    imgEl.alt = product.imageAlt;
+    if (numEl) numEl.textContent = `0${index + 1}`;
+    if (kickerEl) kickerEl.textContent = `${product.category} \u00B7 ${product.badge || "Signature"}`;
+    titleEl.textContent = product.name;
+    if (descEl) descEl.textContent = product.short;
+    if (priceEl) priceEl.textContent = formatMoney(product.price, product.currency);
+    if (addBtn) addBtn.dataset.productId = product.id;
+    if (filterBtn) filterBtn.dataset.filterCategory = product.category;
+
+    if (specsEl && SIGNATURE_SPECS[product.id]) {
+      const fragment = document.createDocumentFragment();
+      SIGNATURE_SPECS[product.id].forEach((entry) => {
+        const wrapper = document.createElement("div");
+        const dt = document.createElement("dt");
+        dt.textContent = entry.label;
+        const dd = document.createElement("dd");
+        dd.textContent = entry.value;
+        wrapper.append(dt, dd);
+        fragment.appendChild(wrapper);
+      });
+      specsEl.replaceChildren(fragment);
+    }
+  }
+
+  tablist.addEventListener("click", (event) => {
+    const tab = event.target.closest("[role='tab']");
+    if (!tab) return;
+    const index = Number(tab.dataset.signatureIndex);
+    if (!Number.isNaN(index)) activateIndex(index);
+  });
+
+  tablist.addEventListener("keydown", (event) => {
+    const currentIdx = tabs.findIndex((t) => t === document.activeElement);
+    if (currentIdx === -1) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+      event.preventDefault();
+      activateIndex((currentIdx + 1) % tabs.length, { focusTab: true });
+    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      activateIndex((currentIdx - 1 + tabs.length) % tabs.length, { focusTab: true });
+    }
+  });
+
+  if (filterBtn && onFilterCategory) {
+    filterBtn.addEventListener("click", () => {
+      onFilterCategory(filterBtn.dataset.filterCategory || "All", { scroll: true });
+    });
+  }
+}
+
+/**
+ * Interactive Material Dossier Switcher inside Section E Brand Campaign.
+ */
+export function initCampaignMaterials() {
+  const tabsWrap = document.getElementById("material-tabs");
+  const titleEl = document.getElementById("material-title");
+  const descEl = document.getElementById("material-desc");
+  const metricsEl = document.getElementById("material-metrics");
+  if (!tabsWrap || !titleEl || !descEl || !metricsEl) return;
+
+  const buttons = Array.from(tabsWrap.querySelectorAll("[data-material]"));
+
+  tabsWrap.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-material]");
+    if (!btn) return;
+    const spec = MATERIAL_STUDIES[btn.dataset.material];
+    if (!spec) return;
+
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    titleEl.textContent = spec.title;
+    descEl.textContent = spec.desc;
+
+    const fragment = document.createDocumentFragment();
+    spec.metrics.forEach((text) => {
+      const span = document.createElement("span");
+      span.textContent = text;
+      fragment.appendChild(span);
+    });
+    metricsEl.replaceChildren(fragment);
+  });
+}
+
+/**
+ * Scroll reveals, 3D Hero Stage pointer tilt, Featured Card tilt, and Campaign Pavilion parallax.
  */
 export function initMotion() {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  // Scroll-triggered quiet reveals
   const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
   if (!reducedMotion && "IntersectionObserver" in window && revealEls.length) {
     const revealObs = new IntersectionObserver(
@@ -209,7 +448,7 @@ export function initMotion() {
           obs.unobserve(entry.target);
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     revealEls.forEach((el) => revealObs.observe(el));
   } else {
@@ -218,17 +457,17 @@ export function initMotion() {
 
   if (reducedMotion) return;
 
-  // 1. Signature Moment: Hero stage restrained 3D pointer tilt (desktop fine pointers only)
+  // Hero stage 3D tilt (desktop fine pointer only)
   const heroStage = document.querySelector(".hero__stage");
   if (heroStage && finePointer) {
     heroStage.addEventListener("pointermove", (event) => {
       const rect = heroStage.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width - 0.5;
       const y = (event.clientY - rect.top) / rect.height - 0.5;
-      heroStage.style.setProperty("--tilt-y", `${(x * 6).toFixed(2)}deg`);
-      heroStage.style.setProperty("--tilt-x", `${(-y * 6).toFixed(2)}deg`);
-      heroStage.style.setProperty("--plaque-x", `${(-x * 12).toFixed(1)}px`);
-      heroStage.style.setProperty("--plaque-y", `${(-y * 10).toFixed(1)}px`);
+      heroStage.style.setProperty("--tilt-y", `${(x * 7).toFixed(2)}deg`);
+      heroStage.style.setProperty("--tilt-x", `${(-y * 7).toFixed(2)}deg`);
+      heroStage.style.setProperty("--plaque-x", `${(-x * 14).toFixed(1)}px`);
+      heroStage.style.setProperty("--plaque-y", `${(-y * 12).toFixed(1)}px`);
     });
 
     heroStage.addEventListener("pointerleave", () => {
@@ -239,7 +478,7 @@ export function initMotion() {
     });
   }
 
-  // 2. Featured catalogue card pointer tilt only (delegated on catalogue grid)
+  // Featured catalogue card restrained pointer tilt
   const catalogueGrid = document.getElementById("catalogue-grid");
   if (catalogueGrid && finePointer) {
     catalogueGrid.addEventListener("pointermove", (event) => {
@@ -259,19 +498,19 @@ export function initMotion() {
     });
   }
 
-  // 3. Restrained Editorial Story parallax (max +-40px travel)
-  const storySection = document.getElementById("story");
-  const storyImg = storySection?.querySelector(".story__img");
-  if (storySection && storyImg) {
+  // Brand Campaign Pavilion parallax
+  const campaignSection = document.getElementById("campaign");
+  const campaignImg = campaignSection?.querySelector(".campaign__img");
+  if (campaignSection && campaignImg) {
     let ticking = false;
     const updateParallax = () => {
       ticking = false;
-      const rect = storySection.getBoundingClientRect();
+      const rect = campaignSection.getBoundingClientRect();
       const vh = window.innerHeight || 900;
       if (rect.bottom < 0 || rect.top > vh) return;
       const progress = (vh - rect.top) / (vh + rect.height);
-      const offset = (progress - 0.5) * 72; // within [-36px, +36px], safely under 40px limit
-      storyImg.style.setProperty("--parallax-y", `${offset.toFixed(1)}px`);
+      const offset = (progress - 0.5) * 76;
+      campaignImg.style.setProperty("--parallax-y", `${offset.toFixed(1)}px`);
     };
 
     window.addEventListener(
@@ -289,7 +528,7 @@ export function initMotion() {
 }
 
 /**
- * Initializes Slide-Over Cart Drawer (focus trap, Esc, stepper, remove, empty state).
+ * Initializes Slide-Over Cart Drawer (focus trap, Esc, stepper, remove, clear, demo review).
  */
 export function initCartDrawer({ cart }) {
   const drawer = document.getElementById("cart-drawer");
@@ -301,6 +540,7 @@ export function initCartDrawer({ cart }) {
   const footEl = document.getElementById("cart-foot");
   const subtotalEl = document.getElementById("cart-subtotal");
   const reviewBtn = document.getElementById("cart-review-btn");
+  const clearBtn = document.getElementById("cart-clear-btn");
   const reviewMsgEl = document.getElementById("cart-review-msg");
   const browseBtn = document.getElementById("cart-browse-btn");
 
@@ -324,6 +564,10 @@ export function initCartDrawer({ cart }) {
       ctrl.close();
       document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
     });
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => cart.clearCart());
   }
 
   if (reviewBtn && reviewMsgEl) {
@@ -369,8 +613,8 @@ export function initCartDrawer({ cart }) {
       const img = document.createElement("img");
       img.className = "cart-item__img";
       img.src = `${item.image}-480w.webp`;
-      img.width = 72;
-      img.height = 90;
+      img.width = 76;
+      img.height = 95;
       img.alt = item.imageAlt;
 
       const info = document.createElement("div");
@@ -384,6 +628,7 @@ export function initCartDrawer({ cart }) {
 
       const lineTotal = document.createElement("span");
       lineTotal.className = "product-card__price tnum";
+      lineTotal.style.color = "var(--color-ivory)";
       lineTotal.textContent = formatMoney(item.lineTotal, item.currency);
 
       top.append(title, lineTotal);
@@ -404,7 +649,7 @@ export function initCartDrawer({ cart }) {
       decBtn.dataset.cartAction = "dec";
       decBtn.dataset.productId = item.id;
       decBtn.setAttribute("aria-label", `Decrease quantity of ${item.name}`);
-      decBtn.textContent = "−";
+      decBtn.textContent = "\u2212";
 
       const qtyVal = document.createElement("span");
       qtyVal.className = "qty-stepper__val tnum";
@@ -440,7 +685,7 @@ export function initCartDrawer({ cart }) {
 }
 
 /**
- * Initializes the clearly labeled Demo Dispatch Newsletter form.
+ * Initializes Demo Dispatch Newsletter Validation (clearly non-submitting).
  */
 export function initDemoNewsletter() {
   const form = document.getElementById("newsletter-form");

@@ -3,7 +3,7 @@ import { formatMoney } from "./config.js";
 const addedResetTimers = new WeakMap();
 
 /**
- * Helper to toggle native [hidden] attribute safely on both HTML and SVG elements.
+ * Toggles the native [hidden] attribute safely on HTML and SVG elements.
  */
 function setHidden(el, isHidden) {
   if (!el) return;
@@ -15,7 +15,7 @@ function setHidden(el, isHidden) {
 }
 
 /**
- * Builds an inline SVG icon cleanly without relying on raw HTML strings.
+ * Builds an inline SVG icon cleanly via DOM APIs.
  */
 function createActionIcon(kind) {
   const svgNS = "http://www.w3.org/2000/svg";
@@ -38,6 +38,41 @@ function createActionIcon(kind) {
   path.setAttribute("stroke-linejoin", "round");
   svg.appendChild(path);
   return svg;
+}
+
+/**
+ * Filters and sorts product objects without mutating the source array.
+ */
+export function queryCatalogue(products, { category = "All", search = "", sort = "featured" } = {}) {
+  const term = String(search || "").trim().toLowerCase();
+
+  const filtered = products.filter((item) => {
+    const matchesCategory = category === "All" || item.category === category;
+    if (!matchesCategory) return false;
+    if (!term) return true;
+
+    const haystack = [
+      item.name,
+      item.category,
+      item.short,
+      item.materialTag || "",
+      ...(item.details || [])
+    ]
+      .join(" ")
+      .toLowerCase();
+    return haystack.includes(term);
+  });
+
+  if (sort === "price-asc") {
+    return [...filtered].sort((a, b) => a.price - b.price);
+  }
+  if (sort === "price-desc") {
+    return [...filtered].sort((a, b) => b.price - a.price);
+  }
+  if (sort === "name-asc") {
+    return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+  }
+  return filtered;
 }
 
 /**
@@ -93,15 +128,29 @@ export function createProductCard(product, options = {}) {
   media.className = "product-card__media";
 
   const img = document.createElement("img");
-  img.className = "product-card__img";
+  img.className = "product-card__img product-card__img--primary";
   img.src = `${product.image}-480w.webp`;
   img.srcset = `${product.image}-480w.webp 480w, ${product.image}-800w.webp 800w`;
-  img.sizes = "(max-width: 640px) 92vw, (max-width: 1024px) 44vw, 29vw";
+  img.sizes = "(max-width: 720px) 92vw, (max-width: 1120px) 44vw, 29vw";
   img.width = 480;
   img.height = 600;
   img.loading = "lazy";
   img.alt = product.imageAlt;
   media.appendChild(img);
+
+  if (product.altImage) {
+    const altImg = document.createElement("img");
+    altImg.className = "product-card__img product-card__img--alt";
+    altImg.src = `${product.altImage}-480w.webp`;
+    altImg.srcset = `${product.altImage}-480w.webp 480w, ${product.altImage}-800w.webp 800w`;
+    altImg.sizes = "(max-width: 720px) 92vw, (max-width: 1120px) 44vw, 29vw";
+    altImg.width = 480;
+    altImg.height = 600;
+    altImg.loading = "lazy";
+    altImg.alt = "";
+    altImg.setAttribute("aria-hidden", "true");
+    media.appendChild(altImg);
+  }
 
   if (product.badge) {
     const badge = document.createElement("span");
@@ -109,6 +158,21 @@ export function createProductCard(product, options = {}) {
     badge.textContent = product.badge;
     media.appendChild(badge);
   }
+
+  if (product.indexNum) {
+    const idx = document.createElement("span");
+    idx.className = "product-card__num tnum";
+    idx.textContent = product.indexNum;
+    media.appendChild(idx);
+  }
+
+  if (product.materialTag) {
+    const peek = document.createElement("span");
+    peek.className = "product-card__spec-peek";
+    peek.textContent = product.materialTag;
+    media.appendChild(peek);
+  }
+
   card.appendChild(media);
 
   const meta = document.createElement("div");
@@ -223,15 +287,104 @@ export function toggleProductDetails(button) {
 }
 
 /**
- * Renders filtered products into the catalogue grid and updates live count.
+ * Creates a horizontal New Arrivals showcase card for Section C runway rail.
  */
-export function renderCatalogue(container, products, activeCategory = "All") {
-  if (!container) return [];
-  const filtered =
-    activeCategory === "All"
-      ? products
-      : products.filter((item) => item.category === activeCategory);
+export function createArrivalCard(product) {
+  const card = document.createElement("article");
+  card.className = "arrival-card";
+  card.dataset.productId = product.id;
 
+  const media = document.createElement("div");
+  media.className = "arrival-card__media";
+
+  const img = document.createElement("img");
+  img.className = "arrival-card__img";
+  img.src = `${product.image}-480w.webp`;
+  img.srcset = `${product.image}-480w.webp 480w, ${product.image}-800w.webp 800w`;
+  img.sizes = "(max-width: 720px) 80vw, 310px";
+  img.width = 480;
+  img.height = 600;
+  img.loading = "lazy";
+  img.alt = product.imageAlt;
+
+  const badge = document.createElement("span");
+  badge.className = "arrival-card__index tnum";
+  badge.textContent = product.badge || `Drop ${product.indexNum || ""}`;
+  media.append(img, badge);
+
+  const body = document.createElement("div");
+  body.className = "arrival-card__body";
+
+  const meta = document.createElement("div");
+  meta.className = "arrival-card__meta";
+
+  const cat = document.createElement("span");
+  cat.textContent = product.category;
+
+  const price = document.createElement("span");
+  price.className = "arrival-card__price tnum";
+  price.textContent = formatMoney(product.price, product.currency);
+  meta.append(cat, price);
+
+  const name = document.createElement("h3");
+  name.className = "arrival-card__name";
+  name.textContent = product.name;
+
+  const desc = document.createElement("p");
+  desc.className = "product-card__short";
+  desc.textContent = product.short;
+
+  const actions = document.createElement("div");
+  actions.className = "arrival-card__actions";
+
+  const addBtn = document.createElement("button");
+  addBtn.type = "button";
+  addBtn.className = "product-card__add-btn";
+  addBtn.dataset.action = "add-to-cart";
+  addBtn.dataset.productId = product.id;
+  addBtn.style.flex = "1";
+
+  const addLabel = document.createElement("span");
+  addLabel.className = "product-card__add-label";
+  addLabel.textContent = "Add to cart";
+  addBtn.appendChild(addLabel);
+
+  const jumpBtn = document.createElement("button");
+  jumpBtn.type = "button";
+  jumpBtn.className = "btn btn--secondary btn--sm";
+  jumpBtn.dataset.filterCategory = product.category;
+  jumpBtn.textContent = "Explore";
+
+  actions.append(addBtn, jumpBtn);
+  body.append(meta, name, desc, actions);
+  card.append(media, body);
+  return card;
+}
+
+/**
+ * Renders standout New Arrival items into the Section C horizontal rail.
+ */
+export function renderArrivalsRail(container, products) {
+  if (!container) return [];
+  const arrivals = products.filter((item) => item.arrival);
+  const fragment = document.createDocumentFragment();
+  arrivals.forEach((item) => fragment.appendChild(createArrivalCard(item)));
+  container.replaceChildren(fragment);
+  return arrivals;
+}
+
+/**
+ * Renders filtered & sorted products into the catalogue grid.
+ * Supports either category string or { category, search, sort } options object.
+ */
+export function renderCatalogue(container, products, categoryOrOptions = "All") {
+  if (!container) return [];
+  const opts =
+    typeof categoryOrOptions === "string"
+      ? { category: categoryOrOptions }
+      : categoryOrOptions || {};
+
+  const filtered = queryCatalogue(products, opts);
   const fragment = document.createDocumentFragment();
   filtered.forEach((product) => {
     fragment.appendChild(

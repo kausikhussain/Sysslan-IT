@@ -1,85 +1,111 @@
 /* ==========================================================================
-   LINTEL Design System Tokens
-   Warm architectural palette, editorial serif + sans typography, 4/8px spacing
+   LINTEL Design System Tokens — Bold Architectural Luxury Commerce
+   Multi-chapter tonal system (Obsidian, Gallery Ivory, Deep Forest, Burgundy,
+   Honed Stone) paired with burnished copper highlights and accessible ink pairs.
    ========================================================================== */
 
 :root {
-  /* Surface & Ink Palette (WCAG AA+ verified pairs) */
-  --color-bg: #f4f0e8;              /* Warm gallery ivory */
-  --color-surface: #faf8f3;         /* Elevated paper card surface */
-  --color-surface-alt: #eae3d5;     /* Honed limestone recessed band */
-  --color-surface-frame: #e5ddd0;   /* Image placeholder backing tone */
+  /* Gallery Ivory Surfaces (High-Contrast Reading & Catalogue Chapters) */
+  --color-bg: #f3ede2;
+  --color-surface: #faf6ee;
+  --color-surface-card: #ffffff;
+  --color-stone: #e6ddd0;
+  --color-surface-frame: #e2d8c8;
 
-  --color-ink: #181715;             /* Primary charcoal ink (15.8:1 on bg) */
-  --color-ink-muted: #57524a;       /* Secondary warm stone text (6.6:1 on bg) */
-  --color-ink-subtle: #696259;      /* Quiet metadata label (5.2:1 on bg) */
+  /* Ink on Light Surfaces (WCAG AA+ >= 4.5:1 verified) */
+  --color-ink: #141210;
+  --color-ink-muted: #4a443c;
+  --color-ink-subtle: #5f584e;
+  --color-border: #d2c8b8;
+  --color-border-strong: #9e917e;
 
-  --color-border: #d6cec0;          /* Architectural hairline rule */
-  --color-border-strong: #b4a997;   /* Interactive border focus/hover */
+  /* Deep Obsidian Surfaces (Hero, Brand Campaign, Closing Statement, Footer) */
+  --color-obsidian: #0e0d0b;
+  --color-obsidian-surface: #181613;
+  --color-obsidian-elevated: #221f1b;
+  --color-obsidian-deep: #090807;
+  --color-ivory: #f4eee4;
+  --color-ivory-muted: #cfc6b8;
+  --color-ivory-subtle: #a99f90;
+  --color-obsidian-border: rgba(244, 238, 228, 0.16);
+  --color-obsidian-border-strong: rgba(244, 238, 228, 0.34);
 
-  --color-accent: #8c4b27;          /* Burnt sienna bronze accent (5.6:1 on bg) */
-  --color-accent-hover: #70391b;    /* Deepened bronze hover */
-  --color-on-accent: #faf8f3;       /* Ivory text on accent */
+  /* Deep Forest Slate Chapter (Collections & Journal Dispatch) */
+  --color-forest: #111e19;
+  --color-forest-surface: #182b24;
+  --color-forest-border: rgba(235, 240, 234, 0.18);
 
-  --color-added: #2c4a3b;           /* Deep cypress confirmation (8.8:1 with ivory) */
-  --color-error: #9e2a2b;           /* Muted crimson inline error */
+  /* Deep Burgundy / Oxblood Chapter (Signature Collector's Stage) */
+  --color-burgundy: #2a1014;
+  --color-burgundy-surface: #39161c;
+  --color-burgundy-border: rgba(245, 235, 228, 0.2);
 
-  /* Dark Inverse Surfaces (Editorial Story & Footer rhythm) */
-  --color-dark-bg: #181715;
-  --color-dark-surface: #22201d;
-  --color-dark-ink: #f4f0e8;
-  --color-dark-muted: #beb6a8;
-  --color-dark-border: #36322d;
+  /* Signature Accents & Status Pairs */
+  --color-accent: #9c4a21;           /* Terracotta copper on ivory (>= 5.4:1) */
+  --color-accent-hover: #7d3816;
+  --color-copper: #df8d5b;           /* Luminous warm copper on dark chapters (>= 6.3:1) */
+  --color-copper-soft: rgba(223, 141, 91, 0.2);
+  --color-on-accent: #faf6ee;
 
-  /* Typography Families (maximum two external families + real fallbacks) */
+  --color-added: #1d4d3a;            /* Deep forest confirmation on ivory */
+  --color-added-dark: #2c7156;       /* Confirmation on dark surfaces */
+  --color-error: #a62626;
+  --color-error-light: #f38f8f;
+
+  /* Typography Families (2 fast Google Fonts + native fallbacks) */
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Fluid Type Scale */
-  --text-hero: clamp(2.85rem, 6vw, 5.5rem);
-  --text-display: clamp(2rem, 3.8vw, 3.35rem);
-  --text-h2: clamp(1.65rem, 2.6vw, 2.35rem);
-  --text-h3: clamp(1.2rem, 1.5vw, 1.45rem);
-  --text-lead: clamp(1.05rem, 1.25vw, 1.22rem);
+  /* Expressive Scale (High visual contrast between microcopy and display art) */
+  --text-monument: clamp(3.35rem, 8.2vw, 7.25rem);
+  --text-hero: clamp(2.85rem, 6.2vw, 5.75rem);
+  --text-display: clamp(2.1rem, 4.1vw, 3.85rem);
+  --text-h2: clamp(1.75rem, 2.8vw, 2.65rem);
+  --text-h3: clamp(1.2rem, 1.55vw, 1.5rem);
+  --text-lead: clamp(1.04rem, 1.3vw, 1.24rem);
   --text-body: 0.975rem;
   --text-sm: 0.875rem;
   --text-label: 0.72rem;
 
   /* Line Heights & Tracking */
+  --lh-monument: 0.94;
   --lh-tight: 1.03;
   --lh-snug: 1.22;
   --lh-body: 1.62;
-  --tracking-tight: -0.025em;
+  --tracking-tight: -0.028em;
   --tracking-wordmark: 0.24em;
-  --tracking-label: 0.16em;
+  --tracking-label: 0.18em;
 
-  /* 4/8px Spacing Scale */
-  --space-1: 0.25rem;   /* 4px */
-  --space-2: 0.5rem;    /* 8px */
-  --space-3: 0.75rem;   /* 12px */
-  --space-4: 1rem;      /* 16px */
-  --space-5: 1.5rem;    /* 24px */
-  --space-6: 2rem;      /* 32px */
-  --space-8: 3rem;      /* 48px */
-  --space-10: 4rem;     /* 64px */
-  --space-12: 5.5rem;   /* 88px */
-  --space-16: 7.5rem;   /* 120px */
+  /* Spacing Scale (4/8px disciplined rhythm) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --space-10: 4rem;
+  --space-12: 5.5rem;
+  --space-14: 6.75rem;
 
-  /* Layout & Container */
-  --container-max: 1320px;
-  --gutter: clamp(1.25rem, 3.5vw, 3rem);
+  /* Layout & Chrome */
+  --container-max: 1360px;
+  --gutter: clamp(1.15rem, 3.5vw, 3rem);
   --header-height: 76px;
 
-  /* Shape & Depth */
+  /* Geometry & Elevation */
   --radius-none: 0px;
   --radius-sm: 2px;
+  --radius-md: 4px;
   --radius-pill: 999px;
-  --shadow-soft: 0 12px 34px -18px rgba(24, 23, 21, 0.2);
-  --shadow-drawer: -16px 0 48px rgba(24, 23, 21, 0.22);
+  --shadow-soft: 0 18px 40px -20px rgba(14, 13, 11, 0.28);
+  --shadow-stage: 0 32px 64px -28px rgba(0, 0, 0, 0.65);
+  --shadow-drawer: -18px 0 56px rgba(0, 0, 0, 0.45);
 
-  /* Motion System (GPU-friendly transform & opacity only) */
+  /* Motion Choreography (GPU-composited transform & opacity) */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 180ms;
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 190ms;
   --dur-base: 380ms;
-  --dur-slow: 720ms;
+  --dur-slow: 780ms;
 }
