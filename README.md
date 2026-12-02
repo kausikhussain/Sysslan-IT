@@ -26,18 +26,18 @@ Each progressive milestone has a self-contained runnable snapshot under `submiss
 | Level 2 — Styling | [`submissions/level-02-styling/`](submissions/level-02-styling/index.html) | Warm ivory/stone/ink palette, editorial serif + sans typography, styled nav/footer, consistent 4:5 cards |
 | Level 3 — Product Display | [`submissions/level-03-product-display/`](submissions/level-03-product-display/index.html) | 12 data-driven products across Electronics, Clothing, Accessories via single `createProductCard()` template |
 | Level 4 — Interactivity | [`submissions/level-04-interactivity/`](submissions/level-04-interactivity/index.html) | Add-to-Cart state & 1.6s revert, live bag count, `View details` / `Hide details` accordion, contact form validation |
-| Level 5 — Final Website | [`submissions/level-05-final-website/`](submissions/level-05-final-website/index.html) & repo root `/` | Responsive mobile/desktop craft, category filter chips, slide-over cart drawer, signature showcase, demo dispatch, `404.html`, QA & Lighthouse tuning |
+| Level 5 — Final Website | [`submissions/level-05-final-website/`](submissions/level-05-final-website/index.html) & repo root `/` | Multi-chapter tonal system (`Obsidian`, `Ivory`, `Deep Forest`, `Honed Stone`, `Deep Burgundy`), hero switcher, New Arrivals rail, Collector's signature tabs, campaign pavilion dossier, catalogue search/sort, dark cart drawer, responsive 360–1920px QA, `404.html` |
 
 ---
 
 ## Features Implemented
 
-1. **Floating Scroll-Aware Header & Full-Screen Mobile Menu** — Active section indicator (`IntersectionObserver`), live bag counter, keyboard focus-trapped mobile drawer.
-2. **Hero Curtain Reveal & Pointer Perspective Stage** — Sub-1s load reveal paired with subtle desktop fine-pointer 3D tilt (disabled automatically on touch & reduced motion).
-3. **Interactive Discipline Tiles & Staggered Signature Showcase** — Asymmetric editorial compositions (`#collections`, `#signatures`) linking directly into filtered catalogue views.
-4. **12-Piece Filterable Catalogue** — Reusable card template (`createProductCard`) with `All`, `Electronics`, `Clothing`, and `Accessories` filter chips, hover zoom, Add-to-Cart visual confirmation, and smooth `aria-expanded` specification panels.
-5. **Slide-Over Cart Drawer (UI-Only)** — Thumbnails, unit prices formatted with `Intl.NumberFormat`, quantity `-`/`+` steppers, item removal, subtotal, empty state, and `"Review bag (demo)"` summary note.
-6. **Client-Side Contact & Demo Newsletter Validation** — Inline `aria-describedby` alerts, `aria-invalid`, first-error focusing, confirmation screen with reset, and clear frontend demo disclaimers.
+1. **Scroll-Aware Dark Header, Progress Hairline & Full-Screen Mobile Menu** — Active chapter tracking (`IntersectionObserver`), live bag counter, keyboard focus-trapped mobile drawer.
+2. **Full-Bleed Chiaroscuro Hero & 3-Plate Switcher (`#home`)** — Sub-1s curtain lift, desktop 3D pointer perspective stage, interactive `01 Audio` / `02 Atelier` / `03 Plinth` switcher, and 4-column edition ledger.
+3. **Editorial Chapters & Interactive Stage (`#about`, `#collections`, `#new-arrivals`, `#signatures`, `#campaign`)** — Double-exposed material collage, Deep Forest asymmetric triptych (mobile horizontal peek carousel), New Arrivals horizontal runway rail, Burgundy Collector's Stage `tablist`, and architectural pavilion with interactive Raw Material Dossier.
+4. **Searchable & Filterable 12-Piece Catalogue (`#products`)** — Single `createProductCard()` template with category chips, keyword search, price/name sort, empty-results state, hover dual-image/spec reveal, Add-to-Cart feedback, and smooth `aria-expanded` specification panels.
+5. **Luxury Obsidian Slide-Over Cart Drawer (UI-Only)** — Thumbnails, formatted unit/subtotal prices (`Intl.NumberFormat`), quantity steppers, remove/clear actions, empty state, and `"Review bag (demo)"` disclosure.
+6. **Client-Side Inquiry Bureau & Demo Dispatch (`#contact`, `#updates`)** — Inline `aria-describedby` validation, live character count helper, first-error focusing, confirmation card with reset, and transparent demo disclaimers.
 
 ---
 
@@ -47,8 +47,8 @@ Because the site uses native ES modules (`<script type="module">`), serve the di
 
 ```powershell
 # Using Python 3 (built in on Windows/macOS/Linux)
-python -m http.server 8080
-# Then visit http://127.0.0.1:8080/
+python -m http.server 4173 --bind 127.0.0.1
+# Then visit http://127.0.0.1:4173/
 ```
 
 Or open the repository in VS Code and start **Live Server** on `index.html`. Any individual level snapshot can be inspected identically by serving its `submissions/level-0X-.../` folder.
@@ -66,7 +66,7 @@ Or open the repository in VS Code and start **Live Server** on `index.html`. Any
 ├── robots.txt
 ├── assets/
 │   ├── favicon.svg
-│   └── images/                    # 37 optimized responsive WebP images (480w–1440w)
+│   └── images/                    # 49 optimized responsive WebP images (480w–1440w)
 ├── css/
 │   ├── tokens.css                 # Palette, typography, spacing, motion tokens
 │   └── styles.css                 # Base, layout, components, and section styles

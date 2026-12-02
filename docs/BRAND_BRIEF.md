@@ -36,9 +36,9 @@ LINTEL avoids all resemblance to established retail or technology marks while in
 - **Tone of Voice:** Measured, architectural, specific, and calm. Prefers concrete material facts (*"340 gsm Japanese organic cotton cavalry twill"*, *"bead-blasted 6061 aluminum"*) over promotional hype (*"revolutionary"*, *"must-have"*, *"unbeatable"*). Never yells, never uses exclamation marks in product copy, and communicates demo constraints transparently.
 
 - **Three Design Principles (every decision is checked against these):**
-  1. **Proportion Over Decoration:** Rhythm comes from typographic scale, generous whitespace, asymmetric column balance, and hairline rules—never from glossy containers or filler ornament.
-  2. **Material Honesty:** Every surface, color token, and interaction reflects real physical weight: warm limestone ivory, deep charcoal ink, subtle bronze/terracotta accents, and crisp tabular numerals.
-  3. **Restrained Precision:** Motion is quiet and purposeful; accessibility, readable markup, and responsive clarity are treated as inseparable from visual craft.
+  1. **Architectural Drama Over Safe Plainness:** Bold multi-chapter tonal shifts—deep chiaroscuro Obsidian (`#0e0d0b`), Gallery Ivory (`#f3ede2`), Deep Forest Slate (`#111e19`), Honed Stone (`#e6ddd0`), and Deep Burgundy (`#2a1014`) sparked by burnished copper (`#df8d5b`)—create unmistakable visual hierarchy from hero to footer.
+  2. **Material Honesty:** Every surface, color token, and interaction reflects physical weight: 6061 anodized alloy, 340 gsm unbleached cavalry twill, and vegetable-tanned bridle hide paired with crisp tabular numerals.
+  3. **Restrained Precision:** Accessible interactions (`tablist`, `inert` focus-trapped drawers, keyboard search/sort, inline validation) and `>= 44px` mobile hit targets ensure dramatic aesthetics never impede usability.
 
 ---
 

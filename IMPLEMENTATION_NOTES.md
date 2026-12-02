@@ -1,48 +1,47 @@
 # Implementation Notes (Developer Study Log)
 
-This document explains the architectural, design, and engineering choices made across all five progressive levels of the **LINTEL** internship storefront so every line of code can be walked through clearly in a technical review.
+This document explains the architectural, design, and engineering choices made across all five progressive levels of **LINTEL** so every file and function can be walked through cleanly during technical evaluation.
 
 ---
 
 ## Level 1 — Semantic HTML Structure
 
-- **Why semantic landmarks first:** Rather than wrapping sections in generic `<div>` tags, Level 1 establishes a clean document outline using `<header>`, `<nav>`, `<main>`, `<section>` with `aria-labelledby`, `<article>`, and `<footer>`, plus a `<a href="#main-content">` skip link.
-- **Explicit image geometry:** The Level 1 sample product (`Monolith Desk Speaker 01`) specifies `width="480"` and `height="600"` plus `srcset`/`sizes` from day one so the browser reserves exact 4:5 image space before CSS or JavaScript is introduced, eliminating Cumulative Layout Shift (CLS).
-- **Minimal baseline:** Only a compact readable baseline `<style>` block sits in `<head>` at Level 1 so the document demonstrates pure HTML structure and anchor navigation (`#home`, `#products`, `#contact`) without visual frameworks.
+- **Semantic landmarks:** Uses `<header>`, `<nav>`, `<main>`, `<section>` with `aria-labelledby`, `<article>`, and `<footer>`, paired with `<a href="#main-content">` skip link.
+- **Explicit image geometry:** Product `<img>` tags specify `width="480"` and `height="600"` plus `srcset`/`sizes` from Level 1 to reserve exact aspect ratio before CSS or JS executes.
+- **Intentional plain baseline:** Level 1 includes only a compact `<style>` block for readability so progression from semantic skeleton to styled luxury storefront is crystal clear.
 
 ---
 
-## Level 2 — Editorial Design System & Styling
+## Level 2 — Editorial Color-Chapter Design System
 
-- **Design Tokens (`css/tokens.css`):** Centralizes the warm ivory (`#f4f0e8`), elevated cream (`#faf8f3`), honed limestone (`#eae3d5`), ink charcoal (`#181715`), and burnt sienna bronze (`#8c4b27`) palette along with fluid `clamp()` typography and 4/8px spacing values.
-- **Typography Pairing:** Uses `Cormorant Garamond` (with italic accent spans) for editorial display headlines and `Plus Jakarta Sans` for UI copy and tabular-figure pricing (`.tnum`), loaded in a single Google Fonts request with `display=swap` and native fallbacks.
-- **Product Card Discipline (`css/components.css`):** Cards use a `1px solid var(--color-border)` hairline border, `24px` (`--space-4` / `1rem`) inner padding, and an `aspect-ratio: 4 / 5` media box with `object-fit: cover` so every card aligns symmetrically regardless of viewport width.
-- **Section Cadence:** Alternates light ivory, recessed limestone, editorial mosaic collections, dark inverse architectural storytelling, and a dark architectural footer so no two consecutive bands feel identical.
+- **Multi-Chapter Token Palette (`css/tokens.css`):** Uses `--color-obsidian` (`#0e0d0b`), `--color-bg` (`#f3ede2`), `--color-forest` (`#111e19`), `--color-stone` (`#e6ddd0`), `--color-burgundy` (`#2a1014`), `--color-copper` (`#df8d5b`), and `--color-accent` (`#9c4a21`)—paired so every light and dark band exceeds WCAG 2.1 AA contrast (`5.28:1`–`18.69:1`).
+- **Expressive Typography:** Pairs `Cormorant Garamond` oversized italic/roman headlines (`--text-monument: clamp(3.35rem, 8.2vw, 7.25rem)`) with `Plus Jakarta Sans` UI controls and tabular figures (`.tnum`).
+- **Tactile Framing:** Cards use crisp top accent rules, `4:5` dark-backed image boxes, bordered structural grids (`.hero__ledger-grid`), and layered editorial collages (`.about-collage`).
 
 ---
 
 ## Level 3 — Data-Driven Product Display
 
-- **Structured Catalogue (`js/data/products.js`):** Stores 12 sample products (4 Electronics, 4 Clothing, 4 Accessories) with a uniform schema (`id`, `name`, `category`, `price`, `currency`, `image`, `imageAlt`, `short`, `details[]`, `badge`).
-- **Single Reusable Card Factory (`js/catalogue.js`):** `createProductCard(product)` creates all 12 cards programmatically using `document.createElement` and `textContent`, ensuring structural consistency across categories without duplicating HTML markup or risking raw HTML injection.
-- **Row Rhythm Guard:** Product cards keep `align-items: start` on the grid with a consistent `min-height: 3.2em` on `.product-card__short` so cards align cleanly across every row while allowing independent vertical expansion for product details in Level 4.
+- **Structured Catalogue (`js/data/products.js`):** Stores 12 sample objects (4 Electronics, 4 Clothing, 4 Accessories) with uniform properties (`id`, `indexNum`, `name`, `category`, `price`, `currency`, `image`, `altImage`, `imageAlt`, `materialTag`, `short`, `details[]`, `badge`, `arrival`).
+- **Single Card Factory (`js/catalogue.js`):** `createProductCard(product)` constructs all 12 catalogue cards with native DOM APIs (`document.createElement` + `textContent`) rather than duplicating HTML blocks. Every card displays category label, tabular price, product name, short description directly beneath the title, optional secondary hover view (`altImage`), and UI-only action controls.
+- **New Arrivals Runway Rail (`createArrivalCard`):** Highlights 5 standout drop pieces in a horizontal scroll-snap showcase (`#new-arrivals`).
 
 ---
 
 ## Level 4 — Vanilla JS Interactivity & Form Validation
 
-- **Delegated Catalogue Events (`js/app.js`, `js/catalogue.js`):** One delegated click listener on `#catalogue-grid` handles both Add-to-Cart and View-Details toggles for all 12 cards without binding 24 separate handlers or inline attributes.
-- **Button Visual Feedback (`triggerAddButtonFeedback`):** Clicking `"Add to cart"` transitions the button to `.is-added` (deep cypress `#2c4a3b`), swaps the `+` icon to `✓`, updates the label to `"Added"`, and resets cleanly after `1600ms` via a `WeakMap` timer keyed per button.
-- **Demo Cart State (`js/cart.js`):** Maintains a plain array of `{ id, qty }` synced via `subscribeCart` and guarded by `try/catch` around `localStorage` so disabled browser storage safely falls back to memory.
-- **Smooth Details Accordion (`toggleProductDetails`):** Pairs `aria-expanded`, `aria-controls`, and CSS `grid-template-rows: 0fr -> 1fr` transitions for silky height expansion while keeping hidden panels non-tabbable via `[hidden]`.
-- **Accessible Contact Validation (`js/contact.js`):** Uses `novalidate` with explicit error `<p role="alert">` elements linked via `aria-describedby`, marks failing inputs `aria-invalid="true"`, moves focus to the first failing input, and includes a persistent disclaimer (`Frontend demonstration. Your message is not sent or stored.`).
+- **Delegated Catalogue Events (`js/app.js`):** Single delegated listener on `#catalogue-grid` handles `"Add to cart"` feedback and `"View details"` accordions for all rendered cards.
+- **Add-to-Cart State (`triggerAddButtonFeedback`):** Switches button class to `.is-added` (`#1d4d3a`), toggles `+` -> `✓`, sets label to `"Added"`, and automatically reverts via `WeakMap` after `1600ms`.
+- **Observable Demo Bag (`js/cart.js`):** Maintains `{ id, qty }` inside `lintel_demo_cart_v1` `localStorage` wrapped cleanly in `try/catch` and pushes synchronized snapshots to `#cart-count` and the slide-over drawer.
+- **Expandable Specs Accordion (`toggleProductDetails`):** Pairs `aria-expanded` with CSS `grid-template-rows: 0fr -> 1fr` height transitions and `[hidden]` focus prevention.
+- **Accessible Contact Bureau (`js/contact.js`):** Live message character count (`#contact-char-count`), inline `role="alert"` errors via `aria-describedby`, `aria-invalid`, first-error focusing, confirmation panel, and reset button.
 
 ---
 
-## Level 5 — Responsive Polish, Drawers, Accessibility & Performance
+## Level 5 — Responsive Polish, Interactive Campaigns & Accessibility
 
-- **Consolidated Stylesheet Delivery:** Combining layout, component, and section rules into `css/styles.css` alongside `css/tokens.css` reduced serial render-blocking network roundtrips on mobile while keeping design variables cleanly isolated.
-- **Drawer Focus Trapping & Background `inert` (`js/ui.js`):** Both the slide-over cart drawer and the full-screen mobile navigation menu share a unified `createModalController` helper that locks body scroll, sets `inert` on background landmarks (`#site-header`, `#main-content`, `footer`), traps `Tab`/`Shift+Tab` inside visible controls, closes on `Escape`, and returns focus to the exact trigger button.
-- **Category Filtering & Editorial Collection Tiles (`js/app.js`):** Clicking either a filter chip (`All`, `Electronics`, `Clothing`, `Accessories`) or one of the asymmetric Collection tiles updates the catalogue grid and announces the updated count inside an `aria-live="polite"` status line.
-- **LCP & Zero Forced-Reflow Tuning:** Keeping the hero `<img>` at `opacity: 1` from initial render while sliding the `.hero__curtain` overlay via `transform`, preloading the hero WebP with a `760w` mobile DPR candidate, loading Google Fonts asynchronously without inline handlers, and batching scroll/parallax reads inside `requestAnimationFrame` lifted throttled mobile Lighthouse scores to **96 Performance / 100 Accessibility / 100 Best Practices / 100 SEO**.
-- **Relative Subpath Safety:** All stylesheet, script, image, `404.html`, and Open Graph links use relative paths (`css/...`, `js/...`, `assets/...`, `./`) paired with `.nojekyll` and `.github/workflows/deploy.yml` so the site runs identically at root or inside a GitHub Pages repository subpath.
+- **Full-Bleed Chiaroscuro Hero & Edition Switcher (`initHeroSwitcher`):** Pairs full-bleed campaign background photography with an interactive 3-plate 3D pointer tilt stage (`01 Audio` / `02 Atelier` / `03 Plinth`).
+- **Burgundy Collector's Stage (`initSignatureTabs`):** Keyboard-accessible `tablist`/`tabpanel` inspector allowing visitors to inspect flagship pieces, specs, and add directly to the bag without multi-screen whitespace voids.
+- **Architectural Pavilion & Material Dossier (`initCampaignMaterials`):** Parallax architectural panorama with interactive tabs (`6061 Alloy`, `Cavalry Twill`, `Bridle Hide`).
+- **Interactive Search, Sort & Empty State (`queryCatalogue`):** Filters across category pills, keyword query (`#catalogue-search`), price/name sorting (`#catalogue-sort`), inline return-to-all reset, and empty-results state.
+- **Mobile-Bespoke Compositions:** Horizontal peek snap strip for Collections (`82%` width cards), horizontal touch runway for New Arrivals, full-width mobile drawer, `inert` background trapping (`createModalController`), and verified `0px` horizontal overflow + `>= 44px` tap targets from `360px` to `1920px`.

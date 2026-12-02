@@ -20,6 +20,12 @@ Generated specifically for the LINTEL fictional storefront demo using AI studio 
 | `assets/images/cl-02-knit-*w.webp` | Merino Saddle-Shoulder Knit — warm charcoal-taupe folded extrafine merino sweater | 4:5 (`480w`, `800w`) | Original generated asset for LINTEL demo |
 | `assets/images/cl-03-trouser-*w.webp` | Pleated Studio Trouser — wide-tapered slate-stone virgin wool & cotton gabardine | 4:5 (`480w`, `800w`) | Original generated asset for LINTEL demo |
 | `assets/images/cl-04-trench-*w.webp` | Waxed Weather Trench — mid-calf dry-waxed olive-slate Scottish cotton storm coat | 4:5 (`480w`, `800w`) | Original generated asset for LINTEL demo |
+| `assets/images/hero-campaign-*w.webp` | Full-bleed obsidian basalt campaign panorama (speaker, coat sleeve & bridle folio under amber rim rays) | 16:9 (`800w`, `1440w`) | Original generated asset for LINTEL demo |
+| `assets/images/col-electronics-dark-*w.webp` | Dark soapstone chiaroscuro Monolith Speaker & knurled brass dial | 4:5 (`480w`, `800w`) | Original generated asset for LINTEL demo |
+| `assets/images/col-clothing-dark-*w.webp` | Dark charcoal gallery olive trench over Japanese cavalry twill overshirt | 4:5 (`480w`, `800w`) | Original generated asset for LINTEL demo |
+| `assets/images/col-accessories-dark-*w.webp` | Dark slate bridle folio, tortoiseshell frame & waxed weekender with brass studs | 16:10 (`600w`, `1000w`) | Original generated asset for LINTEL demo |
+| `assets/images/materials-macro-*w.webp` | Tactile dark slate macro (merino knit, cavalry twill, brushed brass rod & bridle strap) | 4:5 (`480w`, `840w`) | Original generated asset for LINTEL demo |
+| `assets/images/campaign-pavilion-*w.webp` | Brutalist concrete & blackened oak architectural pavilion at sunset dusk | 16:9 (`800w`, `1440w`) | Original generated asset for LINTEL demo |
 | `assets/favicon.svg` | Minimal architectural lintel geometric emblem (`#181715`, `#F4F0E8`, `#A06B43`) | Vector (`64x64`) | Original bespoke SVG created for LINTEL |
 
 ---

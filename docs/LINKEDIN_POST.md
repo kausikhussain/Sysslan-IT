@@ -10,10 +10,10 @@ I have completed my **Web Development Internship Project — E-Commerce Website*
 
 **How the five levels evolved in one project:**
 - **Level 1 — Structure:** Built the semantic HTML5 landmark foundation (`header`, `nav`, `main`, `section`, `footer`), anchor navigation (`Home`, `Products`, `Contact`), and initial product entry.
-- **Level 2 — Styling:** Designed a custom token system (`css/tokens.css`) pairing editorial serif display typography (`Cormorant Garamond`) with `Plus Jakarta Sans`, tabular figure pricing, WCAG AA-checked contrast, 4:5 card borders/ratios, and alternating warm ivory, limestone, and dark architectural sections.
-- **Level 3 — Product Display:** Structured 12 sample products across **Electronics**, **Clothing**, and **Accessories** rendered from a single reusable `createProductCard()` JavaScript factory with category labels and short descriptions directly beneath each title.
-- **Level 4 — Interactivity:** Implemented UI-only Add-to-Cart feedback states (`+ Add to cart` → `✓ Added`), a live updating bag badge, smooth `aria-expanded` product details accordions, and accessible client-side contact form validation (explicitly marked as a frontend demonstration).
-- **Level 5 — Completion & QA:** Added responsive compositions verified across 360px–1920px viewports, category filter chips, a slide-over bag drawer with keyboard focus trapping, a full-screen mobile menu, a branded 404 page, and automated Playwright & Lighthouse audits.
+- **Level 2 — Styling:** Designed a multi-chapter architectural luxury token system (`css/tokens.css`) uniting Obsidian (`#0e0d0b`), Gallery Ivory (`#f3ede2`), Deep Forest Slate (`#111e19`), Burgundy (`#2a1014`), and copper highlights with `Cormorant Garamond` display typography, tabular pricing, and WCAG AA contrast.
+- **Level 3 — Product Display:** Structured 12 sample products across **Electronics**, **Clothing**, and **Accessories** rendered from a single reusable `createProductCard()` JavaScript factory with category labels, hover previews, a New Arrivals runway rail, and short descriptions directly beneath each title.
+- **Level 4 — Interactivity:** Implemented UI-only Add-to-Cart feedback states (`+ Add to cart` → `✓ Added`), a live updating bag badge, smooth `aria-expanded` product details accordions, interactive Signature & Material tabs, and accessible client-side contact validation.
+- **Level 5 — Completion & QA:** Added responsive desktop and bespoke mobile snap-rail compositions verified across `360px`–`1920px` (`0px` overflow, all tap targets `>= 44px`), keyword search and price sorting, an accessible obsidian slide-over bag drawer, a full-screen mobile menu, a branded `404.html` page, and automated Playwright & contrast audits.
 
 Thank you to **Sysslan IT Solutions** for the structured progression from core HTML to responsive interaction engineering. Looking forward to your feedback!
 
