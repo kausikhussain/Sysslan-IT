@@ -40,7 +40,11 @@ This document explains the architectural, design, and engineering choices made a
 
 ## Level 5 — Responsive Polish, Interactive Campaigns & Accessibility
 
-- **Full-Bleed Chiaroscuro Hero & Edition Switcher (`initHeroSwitcher`):** Pairs full-bleed campaign background photography with an interactive 3-plate 3D pointer tilt stage (`01 Audio` / `02 Atelier` / `03 Plinth`).
+- **Motion & Scroll Choreography Engine (`js/animations.js`):** Coordinates session-guarded `<1.05s` first-visit Hero line-mask reveals (`.is-entering` / `.is-entered`), once-only `IntersectionObserver` `[data-anim="clip" | "line" | "stagger"]` transitions, rAF quantitative count-ups (`data-count-to`), subtle hero & campaign pavilion parallax (`--hero-parallax`, `--watermark-x`), desktop fine-pointer 3D tilt, and an above-viewport reveal safety listener so anchor jumps never strand unrevealed content.
+- **Split-Screen Quick-View Product Details Modal (`initProductModal`):** Triggered from Catalogue `"View details"`, New Arrivals `"Details"`, and Signature `"Inspect Object"`, presenting a 4:5 Studio/Campaign view switcher, full specifications, working Add to Cart with cypress confirmation state, and keyboard/Esc focus return synced with `aria-expanded`.
+- **Anti-Jitter Cooldown & Confirmation Toast (`initCartToast`):** Guards buttons against `<150ms` accidental double-tap bounce while preserving rapid multi-item increments, and surfaces a floating bottom-right Obsidian & Copper notification (`#cart-toast`) with instant `"Bag"` drawer navigation.
+- **Tall 3:4 New Arrivals Runway Posters (`createArrivalCard`):** Differentiates Chapter 03 visually from the Catalogue grid using full-bleed dark gradient posters and direct action pills.
+- **Architectural Obsidian Hero & Edition Switcher (`initHeroSwitcher`):** Pairs full-bleed campaign background photography with an interactive 3-plate 3D pointer tilt stage (`01 Audio` / `02 Atelier` / `03 Plinth`).
 - **Burgundy Collector's Stage (`initSignatureTabs`):** Keyboard-accessible `tablist`/`tabpanel` inspector allowing visitors to inspect flagship pieces, specs, and add directly to the bag without multi-screen whitespace voids.
 - **Architectural Pavilion & Material Dossier (`initCampaignMaterials`):** Parallax architectural panorama with interactive tabs (`6061 Alloy`, `Cavalry Twill`, `Bridle Hide`).
 - **Interactive Search, Sort & Empty State (`queryCatalogue`):** Filters across category pills, keyword query (`#catalogue-search`), price/name sorting (`#catalogue-sort`), inline return-to-all reset, and empty-results state.

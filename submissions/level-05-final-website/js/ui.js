@@ -118,7 +118,7 @@ function createModalController({ panel, backdrop, onOpen, onClose }) {
     }
     document.body.classList.add("is-locked");
     document.addEventListener("keydown", handleKeyDown);
-    if (onOpen) onOpen();
+    if (onOpen) onOpen(returnFocusEl);
     window.requestAnimationFrame(() => {
       const focusables = getFocusableElements(panel);
       if (focusables.length) focusables[0].focus();
@@ -136,7 +136,7 @@ function createModalController({ panel, backdrop, onOpen, onClose }) {
     }
     document.body.classList.remove("is-locked");
     document.removeEventListener("keydown", handleKeyDown);
-    if (onClose) onClose();
+    if (onClose) onClose(returnFocusEl);
     if (returnFocusEl && typeof returnFocusEl.focus === "function") {
       returnFocusEl.focus();
     }
@@ -313,7 +313,7 @@ export function initArrivalsRail() {
 /**
  * Accessible Interactive Burgundy Signature Collector's Stage (Section D).
  */
-export function initSignatureTabs({ products, onFilterCategory }) {
+export function initSignatureTabs({ products, onFilterCategory, onInspectProduct }) {
   const tablist = document.getElementById("signature-tabs");
   const panel = document.getElementById("signature-panel");
   const imgEl = document.getElementById("signature-img");
@@ -324,6 +324,7 @@ export function initSignatureTabs({ products, onFilterCategory }) {
   const specsEl = document.getElementById("signature-specs");
   const priceEl = document.getElementById("signature-price");
   const addBtn = document.getElementById("signature-add-btn");
+  const inspectBtn = document.getElementById("signature-inspect-btn");
   const filterBtn = document.getElementById("signature-filter-btn");
 
   if (!tablist || !panel || !imgEl || !titleEl) return;
@@ -356,6 +357,7 @@ export function initSignatureTabs({ products, onFilterCategory }) {
     if (descEl) descEl.textContent = product.short;
     if (priceEl) priceEl.textContent = formatMoney(product.price, product.currency);
     if (addBtn) addBtn.dataset.productId = product.id;
+    if (inspectBtn) inspectBtn.dataset.inspectId = product.id;
     if (filterBtn) filterBtn.dataset.filterCategory = product.category;
 
     if (specsEl && SIGNATURE_SPECS[product.id]) {
@@ -391,6 +393,12 @@ export function initSignatureTabs({ products, onFilterCategory }) {
       activateIndex((currentIdx - 1 + tabs.length) % tabs.length, { focusTab: true });
     }
   });
+
+  if (inspectBtn && onInspectProduct) {
+    inspectBtn.addEventListener("click", () => {
+      onInspectProduct(inspectBtn.dataset.inspectId, inspectBtn);
+    });
+  }
 
   if (filterBtn && onFilterCategory) {
     filterBtn.addEventListener("click", () => {
@@ -432,105 +440,170 @@ export function initCampaignMaterials() {
 }
 
 /**
- * Scroll reveals, 3D Hero Stage pointer tilt, Featured Card tilt, and Campaign Pavilion parallax.
+ * Split-Screen Accessible Product Details Showcase Modal (Phase 9).
  */
-export function initMotion() {
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+export function initProductModal({ products, onAddToCart }) {
+  const modal = document.getElementById("product-modal");
+  const backdrop = document.getElementById("modal-backdrop");
+  const closeBtn = document.getElementById("modal-close");
+  const dismissBtn = document.getElementById("modal-dismiss-btn");
+  const imgEl = document.getElementById("modal-img");
+  const anglesWrap = document.getElementById("modal-angles");
+  const catEl = document.getElementById("modal-category");
+  const titleEl = document.getElementById("modal-title");
+  const priceEl = document.getElementById("modal-price");
+  const descEl = document.getElementById("modal-desc");
+  const specsList = document.getElementById("modal-specs");
+  const addBtn = document.getElementById("modal-add-btn");
 
-  const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
-  if (!reducedMotion && "IntersectionObserver" in window && revealEls.length) {
-    const revealObs = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.setAttribute("data-reveal", "visible");
-          obs.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.1 }
-    );
-    revealEls.forEach((el) => revealObs.observe(el));
-  } else {
-    revealEls.forEach((el) => el.setAttribute("data-reveal", "visible"));
+  if (!modal || !titleEl || !imgEl) return { openProduct: () => {} };
+
+  let activeProduct = null;
+  let expandedTrigger = null;
+
+  const ctrl = createModalController({
+    panel: modal,
+    backdrop,
+    onClose: () => {
+      if (expandedTrigger) {
+        expandedTrigger.setAttribute("aria-expanded", "false");
+        if (expandedTrigger.dataset.action === "toggle-details") {
+          expandedTrigger.textContent = "View details";
+        }
+        expandedTrigger = null;
+      }
+    }
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", () => ctrl.close());
+  if (dismissBtn) dismissBtn.addEventListener("click", () => ctrl.close());
+  if (backdrop) backdrop.addEventListener("click", () => ctrl.close());
+
+  if (anglesWrap) {
+    anglesWrap.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-angle]");
+      if (!btn || !activeProduct) return;
+      const mode = btn.dataset.angle;
+      const base = mode === "alt" && activeProduct.altImage ? activeProduct.altImage : activeProduct.image;
+      imgEl.src = `${base}-800w.webp`;
+      anglesWrap.querySelectorAll("[data-angle]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+    });
   }
 
-  if (reducedMotion) return;
-
-  // Hero stage 3D tilt (desktop fine pointer only)
-  const heroStage = document.querySelector(".hero__stage");
-  if (heroStage && finePointer) {
-    heroStage.addEventListener("pointermove", (event) => {
-      const rect = heroStage.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      heroStage.style.setProperty("--tilt-y", `${(x * 7).toFixed(2)}deg`);
-      heroStage.style.setProperty("--tilt-x", `${(-y * 7).toFixed(2)}deg`);
-      heroStage.style.setProperty("--plaque-x", `${(-x * 14).toFixed(1)}px`);
-      heroStage.style.setProperty("--plaque-y", `${(-y * 12).toFixed(1)}px`);
-    });
-
-    heroStage.addEventListener("pointerleave", () => {
-      heroStage.style.setProperty("--tilt-y", "0deg");
-      heroStage.style.setProperty("--tilt-x", "0deg");
-      heroStage.style.setProperty("--plaque-x", "0px");
-      heroStage.style.setProperty("--plaque-y", "0px");
-    });
-  }
-
-  // Featured catalogue card restrained pointer tilt
-  const catalogueGrid = document.getElementById("catalogue-grid");
-  if (catalogueGrid && finePointer) {
-    catalogueGrid.addEventListener("pointermove", (event) => {
-      const featured = event.target.closest(".product-card--featured");
-      if (!featured) return;
-      const rect = featured.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      featured.style.transform = `perspective(900px) rotateX(${(-y * 3.5).toFixed(2)}deg) rotateY(${(x * 3.5).toFixed(2)}deg)`;
-    });
-
-    catalogueGrid.addEventListener("pointerout", (event) => {
-      const featured = event.target.closest(".product-card--featured");
-      if (featured && !featured.contains(event.relatedTarget)) {
-        featured.style.transform = "";
+  if (addBtn && onAddToCart) {
+    addBtn.addEventListener("click", () => {
+      if (activeProduct) {
+        onAddToCart(activeProduct.id, addBtn);
       }
     });
   }
 
-  // Brand Campaign Pavilion parallax
-  const campaignSection = document.getElementById("campaign");
-  const campaignImg = campaignSection?.querySelector(".campaign__img");
-  if (campaignSection && campaignImg) {
-    let ticking = false;
-    const updateParallax = () => {
-      ticking = false;
-      const rect = campaignSection.getBoundingClientRect();
-      const vh = window.innerHeight || 900;
-      if (rect.bottom < 0 || rect.top > vh) return;
-      const progress = (vh - rect.top) / (vh + rect.height);
-      const offset = (progress - 0.5) * 76;
-      campaignImg.style.setProperty("--parallax-y", `${offset.toFixed(1)}px`);
-    };
+  function openProduct(productId, triggerEl) {
+    const product = products.find((p) => p.id === productId);
+    if (!product) return;
+    activeProduct = product;
 
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(updateParallax);
-        }
-      },
-      { passive: true }
-    );
-    window.requestAnimationFrame(updateParallax);
+    if (expandedTrigger) {
+      expandedTrigger.setAttribute("aria-expanded", "false");
+      if (expandedTrigger.dataset.action === "toggle-details") {
+        expandedTrigger.textContent = "View details";
+      }
+    }
+    expandedTrigger = triggerEl || null;
+    if (expandedTrigger) {
+      expandedTrigger.setAttribute("aria-expanded", "true");
+      if (expandedTrigger.dataset.action === "toggle-details") {
+        expandedTrigger.textContent = "Hide details";
+      }
+    }
+
+    imgEl.src = `${product.image}-800w.webp`;
+    imgEl.alt = product.imageAlt;
+    if (catEl) catEl.textContent = `${product.indexNum || "00"} \u00B7 ${product.category}${product.badge ? ` (${product.badge})` : ""}`;
+    titleEl.textContent = product.name;
+    if (priceEl) priceEl.textContent = formatMoney(product.price, product.currency);
+    if (descEl) descEl.textContent = `${product.short}${product.materialTag ? ` Material focus: ${product.materialTag}.` : ""}`;
+    if (addBtn) addBtn.dataset.productId = product.id;
+
+    if (anglesWrap) {
+      anglesWrap.hidden = !product.altImage;
+      anglesWrap.querySelectorAll("[data-angle]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.angle === "primary"));
+      });
+    }
+
+    if (specsList) {
+      const frag = document.createDocumentFragment();
+      (product.details || []).forEach((line) => {
+        const li = document.createElement("li");
+        li.textContent = line;
+        frag.appendChild(li);
+      });
+      specsList.replaceChildren(frag);
+    }
+
+    ctrl.open(triggerEl);
   }
+
+  return { openProduct, close: () => ctrl.close(), isOpen: () => modal.classList.contains("is-open") };
+}
+
+/**
+ * Floating Cart Confirmation Toast Notification (Phase 10 & 11).
+ */
+export function initCartToast({ onOpenBag }) {
+  const toast = document.getElementById("cart-toast");
+  const imgEl = document.getElementById("cart-toast-img");
+  const nameEl = document.getElementById("cart-toast-name");
+  const subEl = document.getElementById("cart-toast-sub");
+  const openBtn = document.getElementById("cart-toast-open");
+  const closeBtn = document.getElementById("cart-toast-close");
+
+  if (!toast || !nameEl || !subEl) return { show: () => {}, hide: () => {} };
+
+  let hideTimer = null;
+
+  function hide() {
+    if (hideTimer) {
+      window.clearTimeout(hideTimer);
+      hideTimer = null;
+    }
+    toast.classList.remove("is-visible");
+    toast.setAttribute("aria-hidden", "true");
+  }
+
+  function show({ product, count, subtotal }) {
+    if (!product) return;
+    if (imgEl) {
+      imgEl.src = `${product.image}-480w.webp`;
+      imgEl.alt = product.name;
+    }
+    nameEl.textContent = product.name;
+    subEl.textContent = `${count} item${count === 1 ? "" : "s"} \u00B7 ${formatMoney(subtotal, product.currency)}`;
+    toast.classList.add("is-visible");
+    toast.setAttribute("aria-hidden", "false");
+
+    if (hideTimer) window.clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(hide, 3800);
+  }
+
+  if (closeBtn) closeBtn.addEventListener("click", hide);
+  if (openBtn && onOpenBag) {
+    openBtn.addEventListener("click", () => {
+      hide();
+      onOpenBag(openBtn);
+    });
+  }
+
+  return { show, hide };
 }
 
 /**
  * Initializes Slide-Over Cart Drawer (focus trap, Esc, stepper, remove, clear, demo review).
  */
-export function initCartDrawer({ cart }) {
+export function initCartDrawer({ cart, onDrawerOpen }) {
   const drawer = document.getElementById("cart-drawer");
   const backdrop = document.getElementById("drawer-backdrop");
   const bagTrigger = document.getElementById("bag-trigger");
@@ -544,12 +617,17 @@ export function initCartDrawer({ cart }) {
   const reviewMsgEl = document.getElementById("cart-review-msg");
   const browseBtn = document.getElementById("cart-browse-btn");
 
-  if (!drawer || !bagTrigger || !listEl || !emptyEl || !footEl) return;
+  if (!drawer || !bagTrigger || !listEl || !emptyEl || !footEl) {
+    return { renderDrawer: () => {}, openDrawer: () => {} };
+  }
 
   const ctrl = createModalController({
     panel: drawer,
     backdrop,
-    onOpen: () => bagTrigger.setAttribute("aria-expanded", "true"),
+    onOpen: () => {
+      bagTrigger.setAttribute("aria-expanded", "true");
+      if (onDrawerOpen) onDrawerOpen();
+    },
     onClose: () => {
       bagTrigger.setAttribute("aria-expanded", "false");
       if (reviewMsgEl) reviewMsgEl.hidden = true;
@@ -681,7 +759,7 @@ export function initCartDrawer({ cart }) {
     listEl.replaceChildren(fragment);
   }
 
-  return { renderDrawer };
+  return { renderDrawer, openDrawer: (trigger) => ctrl.open(trigger) };
 }
 
 /**

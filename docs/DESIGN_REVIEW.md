@@ -21,6 +21,7 @@ During live screenshot inspection of the transformed build (`docs/screenshots/`)
 2. **Mobile Collection Triptych Scrim Clipping (`qa-collections-mobile.png` at `390px`):** Stacked `.collection-tile__scrim` vertically at `max-width: 720px` so `"Explore Electronics ->"` no longer clips on `82%`-width horizontal peek tiles.
 3. **Hero Switcher Symmetry & Parallax Guardrails:** Matched `.hero__switcher` width directly to `.hero__stage`, adjusted `.signature-panel__media` museum matting on burgundy velvet, tightened `.signature-panel__title` scale to prevent orphan `"01"` wrapping, and increased `.campaign__media` top/bottom bleed (`-18% 0`).
 4. **Universal `>= 44px` Touch Targets:** Raised `.wordmark` and `.footer__link` minimum hit height to `44px`, eliminating every sub-44px interactive target across `360px`–`1920px`.
+5. **Quick-View Modal & Added State Fix (`qa-modal-desktop.png`, `qa-toast-desktop.png`):** Added `.btn.is-added:hover` override so copper CTA buttons transition crisply to cypress green `#1d4d3a` on click, eliminated vertical gap in `.product-modal__media`, and refined modal title scale (`clamp(1.75rem, 2.5vw, 2.35rem)`).
 
 ---
 
@@ -28,7 +29,8 @@ During live screenshot inspection of the transformed build (`docs/screenshots/`)
 
 | Metric / Check | Observed Output (`qa_suite.py`) |
 |---|---|
-| Broken images / local HTTP errors (`Level 1–5` + `404.html`) | `0` broken images (`29/29` loaded on `/`), `0` local `>= 400` responses |
+| Broken images / local HTTP errors (`Level 1–5` + `404.html`) | `0` broken images (`31/31` loaded on `/`), `0` local `>= 400` responses |
+| Motion choreography & reduced-motion audit | `animPending: 0` across full scroll sweep; `0` stuck hidden items under `reduced_motion` |
 | Viewport overflow (`360`, `375`, `390`, `430`, `768`, `1440`, `1920`) | `0px` horizontal overflow across all 7 tested viewports |
 | Tap targets below `44px` | `[]` (`0` controls under `44px` across all 7 viewports) |
 | WCAG 2.1 AA contrast matrix | `5.28:1` to `18.69:1` across all 13 foreground/background token pairs |

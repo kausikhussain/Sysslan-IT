@@ -1,20 +1,22 @@
 import { PRODUCTS } from "./data/products.js";
 import {
+  canTriggerAdd,
   renderArrivalsRail,
   renderCatalogue,
-  toggleProductDetails,
   triggerAddButtonFeedback
 } from "./catalogue.js";
 import * as cart from "./cart.js";
 import { initContactForm } from "./contact.js";
+import { initAnimations, staggerCardsInView } from "./animations.js";
 import {
   initArrivalsRail,
   initCampaignMaterials,
   initCartDrawer,
+  initCartToast,
   initDemoNewsletter,
   initHeroSwitcher,
-  initMotion,
   initNavigation,
+  initProductModal,
   initSignatureTabs,
   initStoreConfigBinding
 } from "./ui.js";
@@ -44,10 +46,45 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   let previousCartCount = null;
+  let modalCtrl = null;
+  let toastCtrl = null;
+
+  const drawerCtrl = initCartDrawer({
+    cart,
+    onDrawerOpen: () => toastCtrl?.hide()
+  });
+
+  toastCtrl = initCartToast({
+    onOpenBag: (trigger) => {
+      if (modalCtrl?.isOpen()) modalCtrl.close();
+      drawerCtrl.openDrawer(trigger);
+    }
+  });
+
+  function handleAddToBag(productId, buttonEl) {
+    if (!productId || !canTriggerAdd(buttonEl)) return;
+    const product = PRODUCTS.find((p) => p.id === productId);
+    if (!product) return;
+
+    cart.addItem(productId);
+    triggerAddButtonFeedback(buttonEl);
+    toastCtrl.show({
+      product,
+      count: cart.getTotalCount(),
+      subtotal: cart.getSubtotal()
+    });
+  }
+
+  modalCtrl = initProductModal({
+    products: PRODUCTS,
+    onAddToCart: (productId, addBtn) => handleAddToBag(productId, addBtn)
+  });
 
   function syncCatalogue({ scroll = false } = {}) {
     const shown = renderCatalogue(grid, PRODUCTS, state);
-    const hasFilterOrSearch = state.category !== "All" || state.search.trim() !== "" || state.sort !== "featured";
+    staggerCardsInView(grid);
+    const hasFilterOrSearch =
+      state.category !== "All" || state.search.trim() !== "" || state.sort !== "featured";
 
     if (emptyStateEl) emptyStateEl.hidden = shown.length > 0;
     if (grid) grid.hidden = shown.length === 0;
@@ -125,20 +162,16 @@ document.addEventListener("DOMContentLoaded", () => {
     applyCategoryFilter(tile.dataset.filterCategory || "All", { scroll: true });
   });
 
-  // New Arrivals Horizontal Runway Delegated Add & Explore
+  // New Arrivals Horizontal Runway Delegated Add & Quick-View Inspect
   arrivalsRail?.addEventListener("click", (event) => {
     const addBtn = event.target.closest("[data-action='add-to-cart']");
     if (addBtn) {
-      const productId = addBtn.dataset.productId;
-      if (productId) {
-        cart.addItem(productId);
-        triggerAddButtonFeedback(addBtn);
-      }
+      handleAddToBag(addBtn.dataset.productId, addBtn);
       return;
     }
-    const exploreBtn = event.target.closest("[data-filter-category]");
-    if (exploreBtn) {
-      applyCategoryFilter(exploreBtn.dataset.filterCategory || "All", { scroll: true });
+    const inspectBtn = event.target.closest("[data-action='inspect-product']");
+    if (inspectBtn) {
+      modalCtrl.openProduct(inspectBtn.dataset.productId, inspectBtn);
     }
   });
 
@@ -150,36 +183,26 @@ document.addEventListener("DOMContentLoaded", () => {
     applyCategoryFilter(link.dataset.filterCategory || "All", { scroll: true });
   });
 
-  // Catalogue Delegated Actions (Add to Cart & View/Hide Details)
+  // Catalogue Delegated Actions (Add to Cart & Quick-View Modal Details)
   grid?.addEventListener("click", (event) => {
     const addBtn = event.target.closest("[data-action='add-to-cart']");
     if (addBtn) {
-      const productId = addBtn.dataset.productId;
-      if (productId) {
-        cart.addItem(productId);
-        triggerAddButtonFeedback(addBtn);
-      }
+      handleAddToBag(addBtn.dataset.productId, addBtn);
       return;
     }
 
     const detailsBtn = event.target.closest("[data-action='toggle-details']");
     if (detailsBtn) {
-      toggleProductDetails(detailsBtn);
+      modalCtrl.openProduct(detailsBtn.dataset.productId, detailsBtn);
     }
   });
 
   // Signature Collector's Stage Quick Add-to-Cart
   signatureAddBtn?.addEventListener("click", () => {
-    const productId = signatureAddBtn.dataset.productId;
-    if (productId) {
-      cart.addItem(productId);
-      triggerAddButtonFeedback(signatureAddBtn);
-    }
+    handleAddToBag(signatureAddBtn.dataset.productId, signatureAddBtn);
   });
 
-  // Cart Drawer + Live Header Badge
-  const drawerCtrl = initCartDrawer({ cart });
-
+  // Live Cart Count Sync with Bag Drawer
   cart.subscribeCart((stateSnapshot) => {
     if (cartCountEl) {
       cartCountEl.textContent = String(stateSnapshot.count);
@@ -191,17 +214,21 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       previousCartCount = stateSnapshot.count;
     }
-    drawerCtrl?.renderDrawer(stateSnapshot);
+    drawerCtrl.renderDrawer(stateSnapshot);
   });
 
-  // Interactive Stage & Page Initializers
+  // Interactive Stage & Motion Initializers
   initStoreConfigBinding();
   initNavigation();
   initHeroSwitcher();
   initArrivalsRail();
-  initSignatureTabs({ products: PRODUCTS, onFilterCategory: applyCategoryFilter });
+  initSignatureTabs({
+    products: PRODUCTS,
+    onFilterCategory: applyCategoryFilter,
+    onInspectProduct: (productId, trigger) => modalCtrl.openProduct(productId, trigger)
+  });
   initCampaignMaterials();
   initContactForm();
   initDemoNewsletter();
-  initMotion();
+  initAnimations();
 });

@@ -52,9 +52,9 @@
   --color-error: #a62626;
   --color-error-light: #f38f8f;
 
-  /* Typography Families (2 fast Google Fonts + native fallbacks) */
-  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Typography Families (Google Fonts + refined native literary fallbacks) */
+  --font-display: "Cormorant Garamond", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Expressive Scale (High visual contrast between microcopy and display art) */
   --text-monument: clamp(3.35rem, 8.2vw, 7.25rem);
@@ -102,10 +102,11 @@
   --shadow-stage: 0 32px 64px -28px rgba(0, 0, 0, 0.65);
   --shadow-drawer: -18px 0 56px rgba(0, 0, 0, 0.45);
 
-  /* Motion Choreography (GPU-composited transform & opacity) */
+  /* Motion Choreography (GPU-composited transform, clip-path & opacity) */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
   --dur-fast: 190ms;
-  --dur-base: 380ms;
-  --dur-slow: 780ms;
+  --dur-base: 420ms;
+  --dur-slow: 840ms;
 }

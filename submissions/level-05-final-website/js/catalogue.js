@@ -1,10 +1,8 @@
 import { formatMoney } from "./config.js";
 
 const addedResetTimers = new WeakMap();
+const clickCooldowns = new WeakMap();
 
-/**
- * Toggles the native [hidden] attribute safely on HTML and SVG elements.
- */
 function setHidden(el, isHidden) {
   if (!el) return;
   if (isHidden) {
@@ -14,9 +12,6 @@ function setHidden(el, isHidden) {
   }
 }
 
-/**
- * Builds an inline SVG icon cleanly via DOM APIs.
- */
 function createActionIcon(kind) {
   const svgNS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(svgNS, "svg");
@@ -38,6 +33,18 @@ function createActionIcon(kind) {
   path.setAttribute("stroke-linejoin", "round");
   svg.appendChild(path);
   return svg;
+}
+
+/**
+ * Guards against unintended <150ms accidental double-tap jitter while allowing deliberate repeat adds.
+ */
+export function canTriggerAdd(button) {
+  if (!button) return false;
+  const now = performance.now();
+  const prev = clickCooldowns.get(button) || 0;
+  if (now - prev < 150) return false;
+  clickCooldowns.set(button, now);
+  return true;
 }
 
 /**
@@ -118,9 +125,12 @@ export function triggerAddButtonFeedback(button) {
  */
 export function createProductCard(product, options = {}) {
   const { isFeatured = false } = options;
+  const classes = ["product-card"];
+  if (isFeatured) classes.push("product-card--featured");
+  if (product.badge === "Signature") classes.push("product-card--signature");
 
   const card = document.createElement("article");
-  card.className = isFeatured ? "product-card product-card--featured" : "product-card";
+  card.className = classes.join(" ");
   card.dataset.productId = product.id;
   card.dataset.category = product.category;
 
@@ -221,6 +231,7 @@ export function createProductCard(product, options = {}) {
   detailsBtn.type = "button";
   detailsBtn.className = "product-card__details-btn";
   detailsBtn.dataset.action = "toggle-details";
+  detailsBtn.dataset.productId = product.id;
   detailsBtn.setAttribute("aria-expanded", "false");
   detailsBtn.setAttribute("aria-controls", detailsId);
   detailsBtn.textContent = "View details";
@@ -252,7 +263,7 @@ export function createProductCard(product, options = {}) {
 }
 
 /**
- * Toggles expandable product details with smooth height transition (L4.T4).
+ * Toggles inline expandable product details (used by Level 4 snapshot and fallback).
  */
 export function toggleProductDetails(button) {
   const targetId = button.getAttribute("aria-controls");
@@ -287,7 +298,7 @@ export function toggleProductDetails(button) {
 }
 
 /**
- * Creates a horizontal New Arrivals showcase card for Section C runway rail.
+ * Creates tall 3:4 Dark Lookbook Poster Card for Section C New Arrivals Runway.
  */
 export function createArrivalCard(product) {
   const card = document.createElement("article");
@@ -330,39 +341,37 @@ export function createArrivalCard(product) {
   name.className = "arrival-card__name";
   name.textContent = product.name;
 
-  const desc = document.createElement("p");
-  desc.className = "product-card__short";
-  desc.textContent = product.short;
-
   const actions = document.createElement("div");
   actions.className = "arrival-card__actions";
 
   const addBtn = document.createElement("button");
   addBtn.type = "button";
-  addBtn.className = "product-card__add-btn";
+  addBtn.className = "btn btn--copper btn--sm";
   addBtn.dataset.action = "add-to-cart";
   addBtn.dataset.productId = product.id;
-  addBtn.style.flex = "1";
 
   const addLabel = document.createElement("span");
   addLabel.className = "product-card__add-label";
   addLabel.textContent = "Add to cart";
   addBtn.appendChild(addLabel);
 
-  const jumpBtn = document.createElement("button");
-  jumpBtn.type = "button";
-  jumpBtn.className = "btn btn--secondary btn--sm";
-  jumpBtn.dataset.filterCategory = product.category;
-  jumpBtn.textContent = "Explore";
+  const inspectBtn = document.createElement("button");
+  inspectBtn.type = "button";
+  inspectBtn.className = "btn btn--ghost-light btn--sm";
+  inspectBtn.dataset.action = "inspect-product";
+  inspectBtn.dataset.productId = product.id;
+  inspectBtn.setAttribute("aria-expanded", "false");
+  inspectBtn.setAttribute("aria-controls", "product-modal");
+  inspectBtn.textContent = "Details";
 
-  actions.append(addBtn, jumpBtn);
-  body.append(meta, name, desc, actions);
+  actions.append(addBtn, inspectBtn);
+  body.append(meta, name, actions);
   card.append(media, body);
   return card;
 }
 
 /**
- * Renders standout New Arrival items into the Section C horizontal rail.
+ * Renders standout New Arrival lookbook posters into Section C rail.
  */
 export function renderArrivalsRail(container, products) {
   if (!container) return [];
@@ -375,7 +384,6 @@ export function renderArrivalsRail(container, products) {
 
 /**
  * Renders filtered & sorted products into the catalogue grid.
- * Supports either category string or { category, search, sort } options object.
  */
 export function renderCatalogue(container, products, categoryOrOptions = "All") {
   if (!container) return [];

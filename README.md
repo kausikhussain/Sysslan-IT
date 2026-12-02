@@ -71,12 +71,13 @@ Or open the repository in VS Code and start **Live Server** on `index.html`. Any
 │   ├── tokens.css                 # Palette, typography, spacing, motion tokens
 │   └── styles.css                 # Base, layout, components, and section styles
 ├── js/
+│   ├── animations.js              # Entrance masks, clip/stagger/count scroll observers, parallax & tilt
 │   ├── app.js                     # Application entry & event wiring
 │   ├── cart.js                    # Demo cart state & localStorage persistence
-│   ├── catalogue.js               # Reusable createProductCard() & details toggle
+│   ├── catalogue.js               # Card & runway factories, search/sort query, cooldown guard
 │   ├── config.js                  # Editable brand & placeholder contact details
 │   ├── contact.js                 # Accessible client-side contact form validation
-│   ├── ui.js                      # Drawers, focus trap, nav, parallax, tilt, demo dispatch
+│   ├── ui.js                      # Quick-view modal, cart drawer, toast, switcher & dossier
 │   └── data/products.js           # 12 structured products (4 Electronics, 4 Clothing, 4 Accessories)
 ├── docs/
 │   ├── BRAND_BRIEF.md             # Brand exploration, identity, signature moment, anti-template list
